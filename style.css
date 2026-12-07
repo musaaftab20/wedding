@@ -1,19 +1,25 @@
 
-/* =========================================
-   ISLAMIC WEDDING INVITATION
-   Custom cream, emerald and antique gold
-========================================= */
+/* ==========================================
+   ABDUL RAFAY WEDDING INVITATION
+   Romantic botanical theme
+   Blush • Ivory • Sage • Champagne
+========================================== */
 
 :root {
-    --cream: #f7f2e9;
-    --paper: #fffdf7;
-    --dark: #183c31;
-    --dark-green: #244b3d;
-    --gold: #ae8954;
-    --light-gold: #d7bc91;
-    --text: #51483c;
-    --muted: #897d6c;
-    --border: #e5d7bd;
+    --cream: #faf3ef;
+    --paper: #fffaf7;
+    --blush: #f0dcd8;
+    --blush-light: #f8eae6;
+    --rose: #b77e82;
+    --rose-dark: #98676d;
+    --sage: #91a18a;
+    --sage-light: #e8eee4;
+    --sage-dark: #496557;
+    --gold: #b99a70;
+    --gold-light: #decaab;
+    --text: #65534e;
+    --muted: #96847d;
+    --border: #ead9d1;
 }
 
 * {
@@ -52,14 +58,6 @@ button {
     direction: rtl;
 }
 
-.eyebrow {
-    color: var(--gold);
-    font-size: 10px;
-    font-weight: 500;
-    letter-spacing: 4px;
-    line-height: 1.8;
-}
-
 h1,
 h2,
 h3 {
@@ -67,48 +65,94 @@ h3 {
     font-weight: 500;
 }
 
+.eyebrow {
+    color: var(--rose);
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 3.5px;
+    line-height: 1.8;
+}
+
 .separator {
     display: flex;
     justify-content: center;
     align-items: center;
-    gap: 14px;
-    color: var(--gold);
+    gap: 15px;
+    color: var(--rose);
     margin: 28px auto;
 }
 
 .separator span {
     width: 65px;
     height: 1px;
-    background: var(--light-gold);
+    background: var(--gold-light);
 }
 
 .small-ornament {
-    color: var(--gold);
-    font-size: 24px;
+    color: var(--sage);
+    font-size: 25px;
     margin-top: 35px;
 }
 
 
-/* =========================================
-   OPENING WEDDING CARD
-========================================= */
+/* ==========================================
+   OPENING SCREEN
+========================================== */
 
 .opening-screen {
     position: fixed;
     inset: 0;
     z-index: 1000;
+
     display: flex;
     justify-content: center;
     align-items: center;
+
     padding: 25px 15px;
+
     background:
         radial-gradient(
-            ellipse at center,
-            #fffdf8 0%,
-            #eee5d5 75%,
-            #e4d7c1 100%
+            circle at 15% 20%,
+            rgba(238, 205, 199, .55),
+            transparent 35%
+        ),
+        radial-gradient(
+            circle at 85% 80%,
+            rgba(177, 195, 169, .4),
+            transparent 35%
+        ),
+        linear-gradient(
+            135deg,
+            #f8eae6,
+            #fffaf5 50%,
+            #edf0e7
         );
-    transition: opacity 1s ease, visibility 1s ease;
+
+    transition:
+        opacity 1s ease,
+        visibility 1s ease;
+}
+
+.opening-screen::before,
+.opening-screen::after {
+    content: "❀";
+    position: absolute;
+    color: rgba(183, 126, 130, .23);
+    font-size: 100px;
+    pointer-events: none;
+}
+
+.opening-screen::before {
+    left: 5%;
+    top: 10%;
+    transform: rotate(-25deg);
+}
+
+.opening-screen::after {
+    right: 5%;
+    bottom: 10%;
+    color: rgba(126, 153, 125, .24);
+    transform: rotate(25deg);
 }
 
 .opening-screen.is-opening {
@@ -117,40 +161,91 @@ h3 {
     pointer-events: none;
 }
 
+
+/* ==========================================
+   WEDDING INVITATION CARD
+========================================== */
+
 .opening-card {
-    width: min(460px, 100%);
-    min-height: 610px;
     position: relative;
+
+    width: min(450px, 100%);
+    min-height: 610px;
+
     display: flex;
     justify-content: center;
     align-items: center;
-    padding: 35px 25px;
-    background: var(--paper);
-    border: 1px solid var(--light-gold);
+
+    padding: 40px 25px;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(255,255,255,.85),
+            rgba(255,246,241,.97)
+        );
+
+    border: 1px solid var(--gold-light);
+
     box-shadow:
-        0 20px 60px rgba(62, 47, 27, .13),
-        0 3px 10px rgba(62, 47, 27, .08);
+        0 25px 70px rgba(112, 83, 75, .14),
+        0 5px 18px rgba(112, 83, 75, .08);
+
     animation: cardAppear 1s ease both;
-    transition: transform .9s ease, opacity .9s ease;
+
+    transition:
+        transform .9s cubic-bezier(.2,.8,.2,1),
+        opacity .8s ease;
 }
 
 .opening-card::before {
     content: "";
+
     position: absolute;
-    inset: 9px;
-    border: 1px solid #e9dcc7;
+    inset: 11px;
+
+    border: 1px solid rgba(185,154,112,.43);
+
     pointer-events: none;
 }
 
+/* Decorative folded-paper detail */
+
+.opening-card::after {
+    content: "";
+
+    position: absolute;
+    left: 11px;
+    right: 11px;
+    top: 11px;
+
+    height: 28%;
+
+    clip-path: polygon(0 0, 100% 0, 50% 82%);
+
+    background: linear-gradient(
+        135deg,
+        rgba(240,220,216,.38),
+        rgba(222,202,171,.10)
+    );
+
+    pointer-events: none;
+    transition: transform .8s ease;
+}
+
 .opening-card.opened {
-    transform: translateY(-50px) scale(.94) rotateX(10deg);
+    transform: translateY(-35px) scale(.88) rotateX(12deg);
     opacity: 0;
+}
+
+.opening-card.opened::after {
+    transform: translateY(-35px) rotateX(160deg);
 }
 
 @keyframes cardAppear {
     from {
         opacity: 0;
-        transform: translateY(30px) scale(.96);
+        transform: translateY(35px) scale(.96);
     }
 
     to {
@@ -159,78 +254,83 @@ h3 {
     }
 }
 
+
+/* Card borders and corners */
+
 .card-border {
     position: absolute;
-    inset: 18px;
-    border: 1px solid rgba(174, 137, 84, .35);
+    inset: 20px;
+    border: 1px solid rgba(185,154,112,.35);
     pointer-events: none;
 }
 
 .corner {
     position: absolute;
-    color: var(--gold);
-    font-size: 33px;
+    z-index: 2;
+    color: var(--rose);
+    font-size: 34px;
 }
 
 .corner-tl {
-    top: 13px;
-    left: 15px;
+    top: 14px;
+    left: 16px;
 }
 
 .corner-tr {
-    top: 13px;
-    right: 15px;
+    top: 14px;
+    right: 16px;
     transform: rotate(90deg);
 }
 
 .corner-bl {
-    bottom: 13px;
-    left: 15px;
+    bottom: 14px;
+    left: 16px;
     transform: rotate(-90deg);
 }
 
 .corner-br {
-    bottom: 13px;
-    right: 15px;
+    bottom: 14px;
+    right: 16px;
     transform: rotate(180deg);
 }
 
 .opening-content {
     position: relative;
-    z-index: 2;
+    z-index: 3;
     text-align: center;
     max-width: 360px;
+    width: 100%;
 }
 
 .bismillah {
-    color: var(--dark);
-    font-size: 25px;
+    color: var(--sage-dark);
+    font-size: 26px;
     line-height: 1.9;
 }
 
 .ornament-line {
-    color: var(--gold);
-    margin: 19px 0;
-    font-size: 24px;
+    color: var(--rose);
+    margin: 20px 0;
+    font-size: 25px;
 }
 
 .opening-label {
-    color: var(--gold);
+    color: var(--rose);
     font-size: 9px;
     letter-spacing: 4px;
     margin-bottom: 20px;
 }
 
 .opening-content h1 {
-    font-size: clamp(44px, 9vw, 63px);
-    line-height: .95;
-    color: var(--dark);
+    font-size: clamp(45px, 9vw, 64px);
+    line-height: .98;
+    color: var(--sage-dark);
 }
 
 .opening-subtitle {
     color: var(--muted);
     font-size: 11px;
-    margin-top: 23px;
+    margin-top: 22px;
 }
 
 .opening-names {
@@ -238,68 +338,86 @@ h3 {
     flex-direction: column;
     align-items: center;
     gap: 5px;
-    margin-top: 28px;
-    color: var(--dark);
+
+    margin-top: 27px;
+
+    color: var(--sage-dark);
+
     font-family: 'Cormorant Garamond', serif;
-    font-size: 24px;
-    line-height: 1.25;
+    font-size: 25px;
+    line-height: 1.3;
 }
 
 .opening-names .ampersand {
-    color: var(--gold);
-    font-size: 26px;
+    color: var(--rose);
+    font-size: 27px;
 }
 
 .opening-date {
     font-size: 10px;
     letter-spacing: 3px;
-    color: var(--gold);
-    margin-top: 25px;
+    color: var(--rose-dark);
+    margin-top: 24px;
 }
+
+
+/* Unlock button */
 
 .open-button {
     display: flex;
     justify-content: center;
     align-items: center;
-    gap: 13px;
+    gap: 14px;
+
     margin: 30px auto 0;
-    background: var(--dark);
+
+    padding: 15px 26px;
+
+    background: var(--sage-dark);
     color: white;
-    padding: 14px 25px;
+
     border: 1px solid var(--gold);
     cursor: pointer;
+
     font-size: 10px;
     letter-spacing: 2px;
-    transition: .3s;
+
+    transition:
+        background .3s ease,
+        transform .3s ease,
+        box-shadow .3s ease;
 }
 
 .open-button:hover {
-    background: #315b4a;
+    background: #597969;
     transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(73,101,87,.2);
 }
 
 .button-arrow {
     font-size: 17px;
+    color: var(--gold-light);
 }
 
 .tap-text {
-    color: #a89a85;
+    color: #aa9188;
     font-size: 10px;
-    margin-top: 14px;
+    margin-top: 15px;
 }
 
 .opening-footer {
     position: absolute;
     bottom: 18px;
-    color: #a28d6e;
+
+    color: var(--rose-dark);
     font-size: 9px;
     letter-spacing: 3px;
 }
 
 
-/* =========================================
-   FALLING FLOWERS
-========================================= */
+/* ==========================================
+   FALLING FLOWERS / LEAVES / BIRDS
+========================================== */
 
 #flowers-container {
     position: fixed;
@@ -309,66 +427,147 @@ h3 {
     overflow: hidden;
 }
 
-.petal {
+.petal,
+.falling-leaf {
     position: absolute;
     top: -50px;
-    color: #b79568;
     opacity: 0;
-    animation: flowerFall linear forwards;
     user-select: none;
-    text-shadow: 0 2px 4px rgba(70, 50, 25, .12);
+    pointer-events: none;
+
+    animation: flowerFall linear forwards;
+    will-change: transform, opacity;
+}
+
+.petal {
+    color: var(--rose);
+}
+
+.falling-leaf {
+    color: var(--sage);
 }
 
 @keyframes flowerFall {
     0% {
-        transform: translate3d(0, -30px, 0) rotate(0deg);
+        transform: translate3d(0,-30px,0) rotate(0deg);
         opacity: 0;
     }
 
     10% {
-        opacity: .85;
-    }
-
-    85% {
         opacity: .8;
     }
 
+    85% {
+        opacity: .7;
+    }
+
     100% {
-        transform: translate3d(var(--sway), 110vh, 0)
-                   rotate(var(--rotation));
+        transform:
+            translate3d(var(--sway, var(--drift)),110vh,0)
+            rotate(var(--rotation, var(--spin)));
         opacity: 0;
     }
 }
 
 
-/* =========================================
+/* Flying birds */
+
+.flying-bird {
+    position: absolute;
+    left: -70px;
+    pointer-events: none;
+
+    animation: birdFlight linear forwards;
+
+    opacity: .8;
+    will-change: transform;
+}
+
+.flying-bird svg {
+    width: 38px;
+    height: 25px;
+    fill: none;
+    stroke: var(--sage-dark);
+    stroke-width: 2.2;
+    stroke-linecap: round;
+    overflow: visible;
+}
+
+@keyframes birdFlight {
+    0% {
+        transform: translate3d(-60px,0,0) scale(.75);
+        opacity: 0;
+    }
+
+    10% {
+        opacity: .8;
+    }
+
+    50% {
+        transform: translate3d(50vw,-22px,0) scale(1);
+    }
+
+    90% {
+        opacity: .8;
+    }
+
+    100% {
+        transform: translate3d(110vw,8px,0) scale(.8);
+        opacity: 0;
+    }
+}
+
+
+/* ==========================================
+   MUSIC CONTROL
+========================================== */
+
+.music-toggle {
+    border-radius: 30px !important;
+    background: var(--sage-dark) !important;
+    color: white !important;
+    border: 1px solid var(--gold-light) !important;
+    box-shadow: 0 5px 18px rgba(73,101,87,.2) !important;
+}
+
+.music-toggle:hover {
+    background: var(--rose-dark) !important;
+}
+
+
+/* ==========================================
    NAVIGATION
-========================================= */
+========================================== */
 
 .navbar {
     position: sticky;
     top: 0;
     z-index: 100;
+
     min-height: 75px;
     padding: 13px 8%;
+
     display: flex;
     justify-content: space-between;
     align-items: center;
-    background: rgba(255, 253, 247, .96);
+
+    background: rgba(255,250,247,.94);
     backdrop-filter: blur(12px);
+
     border-bottom: 1px solid var(--border);
 }
 
 .nav-logo {
     text-decoration: none;
-    color: var(--dark);
+    color: var(--sage-dark);
+
     font-family: 'Cormorant Garamond', serif;
-    font-size: 29px;
+    font-size: 30px;
     font-weight: 600;
 }
 
 .nav-logo span {
-    color: var(--gold);
+    color: var(--rose);
 }
 
 .nav-links {
@@ -381,62 +580,81 @@ h3 {
     color: var(--text);
     text-decoration: none;
     font-size: 11px;
-    transition: .3s;
+    transition: color .3s ease;
 }
 
 .nav-links a:hover {
-    color: var(--gold);
+    color: var(--rose);
 }
 
 
-/* =========================================
-   HERO
-========================================= */
+/* ==========================================
+   HERO SECTION
+========================================== */
 
 .hero {
+    position: relative;
+
     min-height: 780px;
     padding: 100px 20px;
+
     display: flex;
     justify-content: center;
     align-items: center;
+
     text-align: center;
+
     background:
+        radial-gradient(
+            circle at 15% 15%,
+            rgba(233,201,197,.35),
+            transparent 35%
+        ),
+        radial-gradient(
+            circle at 85% 85%,
+            rgba(177,195,169,.35),
+            transparent 35%
+        ),
         linear-gradient(
             135deg,
-            #e9e0ce,
-            #f8f4eb 45%,
-            #e9e0ce
+            #f8e9e5,
+            #fffaf6 50%,
+            #edf0e8
         );
-    position: relative;
 }
 
 .hero::before {
     content: "";
+
     position: absolute;
     inset: 22px;
-    border: 1px solid rgba(174, 137, 84, .35);
+
+    border: 1px solid rgba(185,154,112,.38);
+
     pointer-events: none;
 }
 
 .hero-inner {
-    width: min(700px, 100%);
+    position: relative;
+    z-index: 1;
+    width: min(700px,100%);
 }
 
 .hero-ornament {
-    color: var(--gold);
-    font-size: 35px;
+    color: var(--rose);
+    font-size: 36px;
     margin-bottom: 20px;
 }
 
 .hero-bismillah {
-    font-size: 34px;
-    color: var(--dark);
+    font-size: 35px;
+    color: var(--sage-dark);
     margin-bottom: 20px;
 }
 
 .hero h1 {
-    font-size: clamp(45px, 8vw, 80px);
-    color: var(--dark);
+    font-size: clamp(45px,8vw,80px);
+    color: var(--sage-dark);
     margin-top: 20px;
     line-height: 1.05;
 }
@@ -444,18 +662,19 @@ h3 {
 .hero-description {
     max-width: 520px;
     margin: 25px auto 0;
+
     color: var(--muted);
     font-size: 13px;
     line-height: 2.2;
 }
 
 .couple-names {
-    color: var(--dark);
+    color: var(--sage-dark);
     margin-top: 30px;
 }
 
 .couple-names h2 {
-    font-size: clamp(38px, 7vw, 58px);
+    font-size: clamp(38px,7vw,58px);
     line-height: 1.05;
 }
 
@@ -466,29 +685,29 @@ h3 {
 }
 
 .name-ampersand {
-    color: var(--gold);
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 38px;
+    color: var(--rose);
+    font-family: 'Cormorant Garamond',serif;
+    font-size: 40px;
     margin: 12px 0;
 }
 
 .nikah-label {
-    color: var(--gold);
+    color: var(--rose-dark);
     font-size: 10px;
     letter-spacing: 4px;
     margin-top: 35px;
 }
 
 .hero-bottom-flower {
-    color: var(--gold);
-    font-size: 28px;
+    color: var(--sage);
+    font-size: 30px;
     margin-top: 35px;
 }
 
 
-/* =========================================
+/* ==========================================
    INVITATION MESSAGE
-========================================= */
+========================================== */
 
 .message-section {
     padding: 110px 20px;
@@ -503,8 +722,8 @@ h3 {
 .quran-section h2,
 .rsvp-section h2,
 .final-section h2 {
-    font-size: clamp(34px, 5vw, 47px);
-    color: var(--dark);
+    font-size: clamp(34px,5vw,47px);
+    color: var(--sage-dark);
     line-height: 1.15;
     margin-top: 12px;
 }
@@ -512,37 +731,50 @@ h3 {
 .message-text {
     max-width: 560px;
     margin: 28px auto 0;
+
     color: var(--muted);
     line-height: 2.1;
     font-size: 13px;
 }
 
 .message-dua {
-    font-family: 'Cormorant Garamond', serif;
-    color: var(--gold);
+    font-family: 'Cormorant Garamond',serif;
+    color: var(--rose-dark);
     font-size: 23px;
     margin-top: 25px;
     font-style: italic;
 }
 
 
-/* =========================================
+/* ==========================================
    COUNTDOWN
-========================================= */
+========================================== */
 
 .countdown-section {
     text-align: center;
     padding: 100px 20px;
-    background: var(--dark);
+
+    background:
+        radial-gradient(
+            circle at top right,
+            rgba(255,255,255,.10),
+            transparent 40%
+        ),
+        var(--sage-dark);
+
     color: white;
 }
 
+.countdown-section .eyebrow {
+    color: var(--gold-light);
+}
+
 .countdown-section h2 {
-    color: #fffaf0;
+    color: #fff9f4;
 }
 
 .countdown-subtitle {
-    color: #d4c7b2;
+    color: #e0e9df;
     font-size: 12px;
     margin-top: 18px;
 }
@@ -551,6 +783,7 @@ h3 {
     display: flex;
     justify-content: center;
     flex-wrap: wrap;
+
     gap: 25px;
     margin: 45px auto 35px;
 }
@@ -558,64 +791,75 @@ h3 {
 .time-box {
     width: 115px;
     min-height: 110px;
+
     display: flex;
     flex-direction: column;
     justify-content: center;
-    border: 1px solid rgba(215, 188, 145, .55);
-    background: rgba(255, 255, 255, .035);
+
+    border: 1px solid rgba(222,202,171,.65);
+    background: rgba(255,255,255,.055);
+    backdrop-filter: blur(5px);
 }
 
 .time-box span {
-    font-family: 'Cormorant Garamond', serif;
-    color: var(--light-gold);
+    font-family: 'Cormorant Garamond',serif;
+    color: #f2d9c7;
     font-size: 46px;
     line-height: 1.2;
 }
 
 .time-box small {
-    color: #e2d6c3;
+    color: #e3ddd2;
     letter-spacing: 2px;
     font-size: 9px;
     margin-top: 9px;
 }
 
 .countdown-date {
-    color: var(--light-gold);
+    color: var(--gold-light);
     letter-spacing: 3px;
     font-size: 11px;
 }
 
 
-/* =========================================
+/* ==========================================
    WEDDING DETAILS
-========================================= */
+========================================== */
 
 .details-section {
     text-align: center;
     padding: 110px 20px;
-    background: var(--paper);
+    background: #fff8f4;
 }
 
 .details-card {
     position: relative;
     overflow: hidden;
-    width: min(570px, 100%);
+
+    width: min(570px,100%);
     margin: 48px auto 0;
     padding: 55px 20px;
-    background: var(--cream);
+
+    background:
+        linear-gradient(
+            145deg,
+            #fffaf5,
+            #f8eeea
+        );
+
     border: 1px solid var(--border);
-    outline: 1px solid var(--border);
+    outline: 1px solid rgba(185,154,112,.2);
     outline-offset: 6px;
 }
 
 .detail-decoration {
-    color: var(--gold);
-    font-size: 29px;
+    color: var(--rose);
+    font-size: 30px;
     margin-bottom: 14px;
 }
 
 .detail-heading {
-    color: var(--gold);
+    color: var(--rose-dark);
     font-size: 10px;
     letter-spacing: 3px;
     margin-bottom: 35px;
@@ -626,21 +870,21 @@ h3 {
 }
 
 .detail-icon {
-    font-family: 'Cormorant Garamond', serif;
-    color: var(--gold);
-    font-size: 28px;
+    font-family: 'Cormorant Garamond',serif;
+    color: var(--sage);
+    font-size: 29px;
     margin-bottom: 9px;
 }
 
 .detail-item span {
     font-size: 9px;
     letter-spacing: 3px;
-    color: var(--gold);
+    color: var(--rose-dark);
 }
 
 .detail-item h3 {
     font-size: 26px;
-    color: var(--dark);
+    color: var(--sage-dark);
     margin-top: 7px;
 }
 
@@ -653,7 +897,7 @@ h3 {
 .detail-divider {
     width: 65px;
     height: 1px;
-    background: var(--light-gold);
+    background: var(--gold-light);
     margin: 20px auto;
 }
 
@@ -663,14 +907,21 @@ h3 {
 }
 
 
-/* =========================================
+/* ==========================================
    LOCATION
-========================================= */
+========================================== */
 
 .location-section {
     text-align: center;
     padding: 100px 20px;
-    background: #eee7da;
+
+    background:
+        linear-gradient(
+            135deg,
+            #f1e7e2,
+            #f7eee8 55%,
+            #eaf0e6
+        );
 }
 
 .location-section > p:not(.eyebrow) {
@@ -681,21 +932,23 @@ h3 {
 }
 
 .location-card {
-    width: min(480px, 100%);
+    width: min(480px,100%);
     margin: 40px auto 0;
     padding: 45px 20px;
-    background: var(--paper);
+
+    background: rgba(255,250,247,.9);
     border: 1px solid var(--border);
+    box-shadow: 0 10px 35px rgba(100,75,65,.06);
 }
 
 .location-icon {
-    color: var(--gold);
-    font-size: 37px;
+    color: var(--rose);
+    font-size: 38px;
 }
 
 .location-card h3 {
-    color: var(--dark);
-    font-size: 31px;
+    color: var(--sage-dark);
+    font-size: 32px;
     margin: 12px 0;
 }
 
@@ -712,26 +965,35 @@ h3 {
     justify-content: center;
     align-items: center;
     gap: 15px;
+
     margin-top: 30px;
     padding: 15px 25px;
+
     color: white;
-    background: var(--dark);
+    background: var(--sage-dark);
+
     text-decoration: none;
     font-size: 10px;
     letter-spacing: 2px;
+
     border: 1px solid var(--gold);
     transition: .3s;
 }
 
 .direction-button:hover {
-    background: #35614e;
+    background: var(--rose-dark);
     transform: translateY(-3px);
 }
 
+.direction-button span {
+    color: var(--gold-light);
+    font-size: 15px;
+}
 
-/* =========================================
+
+/* ==========================================
    QURAN SECTION
-========================================= */
+========================================== */
 
 .quran-section {
     text-align: center;
@@ -747,10 +1009,18 @@ h3 {
 
 .verse-card {
     position: relative;
+
     max-width: 780px;
     margin: 25px auto;
     padding: 55px 35px;
-    background: var(--cream);
+
+    background:
+        linear-gradient(
+            145deg,
+            #f5f2e9,
+            #fdf2ed
+        );
+
     border: 1px solid var(--border);
 }
 
@@ -758,24 +1028,28 @@ h3 {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 33px;
-    height: 33px;
-    border: 1px solid var(--light-gold);
+
+    width: 34px;
+    height: 34px;
+
+    border: 1px solid var(--gold-light);
     border-radius: 50%;
-    color: var(--gold);
+
+    color: var(--rose-dark);
     font-size: 11px;
+
     margin-bottom: 25px;
 }
 
 .verse {
-    color: var(--dark);
-    font-size: clamp(23px, 4vw, 34px);
+    color: var(--sage-dark);
+    font-size: clamp(23px,4vw,34px);
     line-height: 2.1;
     margin-bottom: 24px;
 }
 
 .verse-divider {
-    color: var(--gold);
+    color: var(--rose);
     font-size: 26px;
     margin-bottom: 18px;
 }
@@ -783,8 +1057,9 @@ h3 {
 .translation {
     max-width: 570px;
     margin: auto;
+
     color: var(--text);
-    font-family: 'Cormorant Garamond', serif;
+    font-family: 'Cormorant Garamond',serif;
     font-size: 23px;
     line-height: 1.7;
 }
@@ -792,57 +1067,73 @@ h3 {
 .reference {
     display: block;
     margin-top: 24px;
-    color: var(--gold);
+
+    color: var(--rose-dark);
     font-size: 9px;
     letter-spacing: 3px;
 }
 
 
-/* =========================================
+/* ==========================================
    RSVP AND FAMILY CONTACTS
-========================================= */
+========================================== */
 
 .rsvp-section {
     padding: 110px 20px;
     text-align: center;
-    background: var(--cream);
+
+    background:
+        linear-gradient(
+            135deg,
+            #f5e9e4,
+            #fbf3ed 50%,
+            #edf0e6
+        );
 }
 
 .rsvp-description {
     max-width: 550px;
     margin: 22px auto 45px;
+
     color: var(--muted);
     font-size: 13px;
     line-height: 2.1;
 }
 
 .contact-grid {
-    width: min(900px, 100%);
+    width: min(900px,100%);
     margin: auto;
+
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(2,minmax(0,1fr));
     gap: 22px;
 }
 
 .contact-card {
     padding: 35px 20px;
-    background: var(--paper);
+
+    background: rgba(255,250,247,.92);
     border: 1px solid var(--border);
-    transition: transform .3s ease, box-shadow .3s ease;
+
+    transition:
+        transform .3s ease,
+        box-shadow .3s ease;
 }
 
 .contact-card:hover {
     transform: translateY(-5px);
-    box-shadow: 0 10px 25px rgba(50, 42, 30, .07);
+
+    box-shadow:
+        0 12px 30px rgba(100,75,65,.09);
 }
 
 .contact-flower {
-    color: var(--gold);
-    font-size: 26px;
+    color: var(--rose);
+    font-size: 27px;
 }
 
 .contact-card h3 {
-    color: var(--dark);
+    color: var(--sage-dark);
     font-size: 25px;
     margin: 15px 0 8px;
     overflow-wrap: anywhere;
@@ -856,91 +1147,110 @@ h3 {
 
 .contact-number {
     display: inline-block;
-    color: var(--gold);
+
+    color: var(--rose-dark);
     text-decoration: none;
+
     font-size: 13px;
     letter-spacing: 1px;
-    border-bottom: 1px solid var(--light-gold);
+
+    border-bottom: 1px solid var(--gold-light);
     padding-bottom: 5px;
+
     transition: .3s;
 }
 
 .contact-number:hover {
-    color: var(--dark);
+    color: var(--sage-dark);
 }
 
 
-/* =========================================
+/* ==========================================
    FINAL MESSAGE
-========================================= */
+========================================== */
 
 .final-section {
     padding: 110px 20px;
     text-align: center;
-    background: var(--dark);
+
+    background:
+        radial-gradient(
+            circle at top right,
+            rgba(255,255,255,.08),
+            transparent 45%
+        ),
+        var(--sage-dark);
+
     color: white;
 }
 
+.final-section .eyebrow {
+    color: var(--gold-light);
+}
+
 .final-ornament {
-    color: var(--light-gold);
-    font-size: 34px;
+    color: #e8c9be;
+    font-size: 35px;
     margin-bottom: 30px;
 }
 
 .final-section h2 {
-    color: #fffaf0;
+    color: #fff8f3;
 }
 
 .final-text {
     max-width: 500px;
     margin: 25px auto;
-    color: #dbd1c0;
+
+    color: #e5e7db;
     font-size: 13px;
     line-height: 2.2;
 }
 
 .ameen {
-    color: var(--light-gold);
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 32px;
+    color: #f0d5c5;
+    font-family: 'Cormorant Garamond',serif;
+    font-size: 33px;
     margin: 25px 0;
 }
 
 .final-divider {
     width: 100px;
     height: 1px;
-    background: var(--light-gold);
+    background: var(--gold-light);
     margin: 40px auto;
 }
 
 .final-section h3 {
-    font-size: 36px;
+    font-size: 37px;
     color: white;
 }
 
 .family-footer {
     font-size: 11px;
-    color: #d2c4af;
+    color: #d5dfd4;
     margin-top: 10px;
 }
 
 .final-date {
-    color: var(--light-gold);
+    color: #e4c6a4;
     font-size: 11px;
     letter-spacing: 4px;
     margin-top: 40px;
 }
 
 
-/* =========================================
+/* ==========================================
    FOOTER
-========================================= */
+========================================== */
 
 .footer {
     text-align: center;
-    background: #102c23;
+
+    background: #304c40;
     padding: 35px 15px;
-    color: #d8c7a9;
+
+    color: #edd9c9;
 }
 
 .footer p {
@@ -949,19 +1259,19 @@ h3 {
 }
 
 .footer div {
-    color: var(--gold);
+    color: #d5b69a;
     margin: 12px 0;
 }
 
 .footer small {
-    color: #aaad9e;
+    color: #d0d4c9;
     font-size: 10px;
 }
 
 
-/* =========================================
-   RESPONSIVE DESIGN
-========================================= */
+/* ==========================================
+   TABLET RESPONSIVENESS
+========================================== */
 
 @media (max-width: 768px) {
 
@@ -1014,21 +1324,32 @@ h3 {
         width: 100px;
         min-height: 100px;
     }
+
 }
+
+
+/* ==========================================
+   MOBILE RESPONSIVENESS
+========================================== */
 
 @media (max-width: 520px) {
 
     .opening-card {
-        min-height: 565px;
+        min-height: 555px;
         padding: 30px 20px;
     }
 
     .opening-content h1 {
-        font-size: 50px;
+        font-size: 49px;
     }
 
     .opening-names {
         font-size: 21px;
+    }
+
+    .opening-screen::before,
+    .opening-screen::after {
+        font-size: 55px;
     }
 
     .navbar {
@@ -1073,7 +1394,7 @@ h3 {
 
     .countdown {
         display: grid;
-        grid-template-columns: repeat(2, 100px);
+        grid-template-columns: repeat(2,100px);
         justify-content: center;
         gap: 14px;
     }
@@ -1125,7 +1446,13 @@ h3 {
     .final-section {
         padding: 85px 20px;
     }
+
 }
+
+
+/* ==========================================
+   EXTRA SMALL SCREENS
+========================================== */
 
 @media (max-width: 350px) {
 
@@ -1141,15 +1468,21 @@ h3 {
         font-size: 43px;
     }
 
+    .opening-card {
+        min-height: 530px;
+        padding: 25px 15px;
+    }
+
     .time-box {
         width: 90px;
     }
+
 }
 
 
-/* =========================================
+/* ==========================================
    ACCESSIBILITY
-========================================= */
+========================================== */
 
 @media (prefers-reduced-motion: reduce) {
 
