@@ -1,17 +1,23 @@
 
 /* ==========================================
-   WEDDING INVITATION
-   Custom interactions and animations
+   ABDUL RAFAY — WEDDING INVITATION
+   Final interactive version
 ========================================== */
 
-// Wedding: 26 January 2027, 7:00 PM Pakistan Time
+"use strict";
+
+
+// ==========================================
+// 1. WEDDING DATE
+// ==========================================
+
 const weddingDate = new Date(
     "2027-01-26T19:00:00+05:00"
 ).getTime();
 
 
 // ==========================================
-// ELEMENTS
+// 2. HTML ELEMENTS
 // ==========================================
 
 const openButton = document.getElementById("openButton");
@@ -22,11 +28,17 @@ const natureContainer = document.getElementById("flowers-container");
 
 let invitationOpened = false;
 let natureStarted = false;
+
 let countdownTimer = null;
+let natureTimer = null;
+
+let musicFrame = null;
+let musicButton = null;
+let musicPlaying = false;
 
 
 // ==========================================
-// OPEN / UNLOCK WEDDING INVITATION
+// 3. OPEN THE ENVELOPE
 // ==========================================
 
 if (openingScreen) {
@@ -34,24 +46,35 @@ if (openingScreen) {
 }
 
 if (openButton) {
-    openButton.addEventListener("click", unlockInvitation);
+    openButton.addEventListener("click", openInvitation);
 }
 
-function unlockInvitation() {
+function openInvitation() {
 
     if (invitationOpened) return;
 
     invitationOpened = true;
 
-    // Card unlocking animation
+    openButton.disabled = true;
+
+    openButton.setAttribute("aria-busy", "true");
+
+    // Start the music directly from the visitor's click.
+    startBackgroundMusic();
+
+    // Open the envelope and lift the letter.
     if (openingCard) {
         openingCard.classList.add("opened");
     }
 
-    // Start background music from the visitor's click
-    startBackgroundMusic();
+    // Begin the bird flight as the envelope opens.
+    setTimeout(function () {
+        document.body.classList.add("invitation-unlocked");
+    }, 650);
 
-    setTimeout(() => {
+
+    // Reveal the main invitation after the envelope animation.
+    setTimeout(function () {
 
         if (invitation) {
             invitation.classList.remove("hidden");
@@ -64,44 +87,41 @@ function unlockInvitation() {
 
         document.body.style.overflow = "auto";
 
-        // Start natural decorations
         startNatureAnimations();
 
-        // Update countdown
         updateCountdown();
 
-    }, 550);
+    }, 1000);
 
-    // Remove opening screen
-    setTimeout(() => {
+
+    // Remove the opening screen completely.
+    setTimeout(function () {
 
         if (openingScreen) {
             openingScreen.style.display = "none";
         }
 
-    }, 1600);
+    }, 2050);
+
 }
 
 
 // ==========================================
-// BACKGROUND MUSIC - ASMA UL HUSNA
+// 4. ASMA-UL-HUSNA BACKGROUND SOUND
 // ==========================================
 
-// Your supplied YouTube video
+// Your supplied YouTube video.
 const youtubeVideoID = "lgm3puP3tMA";
-
-let musicFrame = null;
-let musicPlaying = true;
-let musicButton = null;
 
 function startBackgroundMusic() {
 
     if (musicFrame) return;
 
-    // Create YouTube player
     musicFrame = document.createElement("iframe");
 
-    musicFrame.title = "Wedding background music";
+    musicFrame.title = "Asma-ul-Husna background audio";
+
+    const origin = encodeURIComponent(window.location.origin);
 
     musicFrame.src =
         "https://www.youtube-nocookie.com/embed/" +
@@ -112,18 +132,21 @@ function startBackgroundMusic() {
         "&controls=0" +
         "&playsinline=1" +
         "&rel=0" +
-        "&enablejsapi=1";
+        "&enablejsapi=1" +
+        "&origin=" + origin;
 
     musicFrame.allow = "autoplay; encrypted-media";
 
     musicFrame.setAttribute("aria-hidden", "true");
 
+    musicFrame.setAttribute("tabindex", "-1");
+
     musicFrame.style.cssText = `
         position: fixed;
         width: 1px;
         height: 1px;
-        left: -10px;
-        bottom: -10px;
+        left: -5px;
+        bottom: -5px;
         opacity: 0.01;
         pointer-events: none;
         border: 0;
@@ -133,13 +156,17 @@ function startBackgroundMusic() {
 
     createMusicButton();
 
-    // Send a play command after the player loads
-    setTimeout(() => {
+    musicPlaying = true;
+
+    // Backup play request after YouTube initializes.
+    setTimeout(function () {
         sendMusicCommand("playVideo");
     }, 1500);
+
 }
 
 
+// Send commands to the YouTube player.
 function sendMusicCommand(command) {
 
     if (!musicFrame || !musicFrame.contentWindow) return;
@@ -156,34 +183,39 @@ function sendMusicCommand(command) {
 }
 
 
+// ==========================================
+// 5. MUSIC PAUSE / RESUME BUTTON
+// ==========================================
+
 function createMusicButton() {
 
     if (musicButton) return;
 
     musicButton = document.createElement("button");
 
-    musicButton.className = "music-toggle";
     musicButton.type = "button";
-    musicButton.setAttribute("aria-label", "Pause background music");
 
-    musicButton.innerHTML = "♫ <span>Pause Music</span>";
+    musicButton.className = "music-toggle";
+
+    musicButton.textContent = "Pause";
+
+    musicButton.setAttribute(
+        "aria-label",
+        "Pause background sound"
+    );
 
     musicButton.style.cssText = `
         position: fixed;
         right: 20px;
         bottom: 20px;
         z-index: 1002;
-        padding: 13px 20px;
-        border: 1px solid #c9aa79;
-        border-radius: 30px;
-        background: #244b3d;
-        color: #fffaf0;
-        font-family: inherit;
-        font-size: 12px;
-        letter-spacing: 1px;
+        min-width: 75px;
+        padding: 11px 19px;
         cursor: pointer;
-        box-shadow: 0 4px 15px rgba(0,0,0,0.12);
-        transition: 0.3s;
+        font-family: Poppins, sans-serif;
+        font-size: 11px;
+        letter-spacing: 1px;
+        border-radius: 25px;
     `;
 
     musicButton.addEventListener("click", toggleMusic);
@@ -203,22 +235,22 @@ function toggleMusic() {
 
         sendMusicCommand("playVideo");
 
-        musicButton.innerHTML = "♫ <span>Pause Music</span>";
+        musicButton.textContent = "Pause";
 
         musicButton.setAttribute(
             "aria-label",
-            "Pause background music"
+            "Pause background sound"
         );
 
     } else {
 
         sendMusicCommand("pauseVideo");
 
-        musicButton.innerHTML = "♫ <span>Play Music</span>";
+        musicButton.textContent = "Resume";
 
         musicButton.setAttribute(
             "aria-label",
-            "Play background music"
+            "Resume background sound"
         );
 
     }
@@ -227,240 +259,85 @@ function toggleMusic() {
 
 
 // ==========================================
-// DECORATIVE ANIMATION STYLES
+// 6. FALLING FLOWERS AND LEAVES
 // ==========================================
 
-function installNatureStyles() {
-
-    if (document.getElementById("nature-animation-styles")) return;
-
-    const style = document.createElement("style");
-
-    style.id = "nature-animation-styles";
-
-    style.textContent = `
-
-        #flowers-container {
-            position: fixed;
-            inset: 0;
-            overflow: hidden;
-            pointer-events: none;
-            z-index: 5;
-        }
-
-        .falling-leaf {
-            position: absolute;
-            top: -60px;
-            opacity: 0;
-            pointer-events: none;
-            color: #879b76;
-            animation: leafDrift linear forwards;
-            user-select: none;
-            will-change: transform, opacity;
-        }
-
-        @keyframes leafDrift {
-
-            0% {
-                transform: translate3d(0, -20px, 0) rotate(0deg);
-                opacity: 0;
-            }
-
-            12% {
-                opacity: 0.65;
-            }
-
-            85% {
-                opacity: 0.7;
-            }
-
-            100% {
-                transform:
-                    translate3d(var(--drift), 110vh, 0)
-                    rotate(var(--spin));
-                opacity: 0;
-            }
-
-        }
-
-        .flying-bird {
-            position: absolute;
-            left: -70px;
-            pointer-events: none;
-            animation: birdFlight linear forwards;
-            will-change: transform;
-        }
-
-        .flying-bird svg {
-            width: 38px;
-            height: 25px;
-            overflow: visible;
-            fill: none;
-            stroke: #70816d;
-            stroke-width: 2.2;
-            stroke-linecap: round;
-        }
-
-        @keyframes birdFlight {
-
-            0% {
-                transform: translate3d(-60px, 0, 0) scale(.75);
-                opacity: 0;
-            }
-
-            10% {
-                opacity: .8;
-            }
-
-            50% {
-                transform: translate3d(50vw, -22px, 0) scale(1);
-            }
-
-            90% {
-                opacity: .8;
-            }
-
-            100% {
-                transform: translate3d(calc(100vw + 100px), 8px, 0) scale(.8);
-                opacity: 0;
-            }
-
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-
-            .falling-leaf,
-            .flying-bird {
-                animation: none !important;
-                display: none !important;
-            }
-
-        }
-
-        @media (max-width: 480px) {
-
-            .music-toggle {
-                right: 12px !important;
-                bottom: 12px !important;
-                padding: 11px 15px !important;
-                font-size: 11px !important;
-            }
-
-        }
-
-    `;
-
-    document.head.appendChild(style);
-
-}
-
-
-// ==========================================
-// FALLING LEAVES AND FLOWERS
-// ==========================================
-
-function createFallingLeaf() {
+function createFallingDecoration() {
 
     if (!natureContainer) return;
 
-    const leafSymbols = [
-        "❧",
-        "❦",
-        "🍃",
-        "✿",
-        "❀"
+    const decorations = [
+        {
+            symbol: "❀",
+            color: "#bd8584",
+            className: "petal"
+        },
+        {
+            symbol: "✿",
+            color: "#c59b91",
+            className: "petal"
+        },
+        {
+            symbol: "❁",
+            color: "#d2b18e",
+            className: "petal"
+        },
+        {
+            symbol: "🍃",
+            color: "#82977a",
+            className: "falling-leaf"
+        },
+        {
+            symbol: "❧",
+            color: "#879b7e",
+            className: "falling-leaf"
+        }
     ];
 
-    const leaf = document.createElement("span");
+    const selected =
+        decorations[Math.floor(Math.random() * decorations.length)];
 
-    leaf.className = "falling-leaf";
+    const element = document.createElement("span");
 
-    leaf.textContent =
-        leafSymbols[Math.floor(Math.random() * leafSymbols.length)];
+    element.className = selected.className;
 
-    const duration = 7 + Math.random() * 6;
+    element.textContent = selected.symbol;
 
-    const size = 13 + Math.random() * 17;
+    const duration = 8 + Math.random() * 6;
 
-    const drift = Math.floor(Math.random() * 180) - 90;
+    const size = 13 + Math.random() * 12;
 
-    const spin = Math.floor(Math.random() * 500) - 250;
+    const drift = Math.floor(Math.random() * 130) - 65;
 
-    leaf.style.left = Math.random() * 100 + "vw";
+    const rotation = Math.floor(Math.random() * 500) - 250;
 
-    leaf.style.fontSize = size + "px";
+    element.style.position = "absolute";
 
-    leaf.style.animationDuration = duration + "s";
+    element.style.left = Math.random() * 100 + "vw";
 
-    leaf.style.setProperty("--drift", drift + "px");
+    element.style.fontSize = size + "px";
 
-    leaf.style.setProperty("--spin", spin + "deg");
+    element.style.color = selected.color;
 
-    // Slightly different colors
-    const colors = [
-        "#9aaa82",
-        "#b0a17e",
-        "#c49b9e",
-        "#a6ad8b",
-        "#d2b58b"
-    ];
+    element.style.animationDuration = duration + "s";
 
-    leaf.style.color =
-        colors[Math.floor(Math.random() * colors.length)];
+    element.style.setProperty("--sway", drift + "px");
 
-    natureContainer.appendChild(leaf);
+    element.style.setProperty("--rotation", rotation + "deg");
 
-    setTimeout(() => {
-        leaf.remove();
-    }, duration * 1000 + 200);
+    element.style.pointerEvents = "none";
 
-}
+    natureContainer.appendChild(element);
 
-
-// ==========================================
-// FLYING BIRDS
-// ==========================================
-
-function createFlyingBird() {
-
-    if (!natureContainer) return;
-
-    const bird = document.createElement("div");
-
-    bird.className = "flying-bird";
-
-    const height = 10 + Math.random() * 45;
-
-    const duration = 13 + Math.random() * 7;
-
-    const size = 0.7 + Math.random() * 0.5;
-
-    bird.style.top = height + "vh";
-
-    bird.style.animationDuration = duration + "s";
-
-    bird.style.transform = `scale(${size})`;
-
-    // Simple handmade bird silhouette using SVG
-    bird.innerHTML = `
-        <svg viewBox="0 0 50 30" aria-hidden="true">
-            <path d="M3 17 Q12 5 25 17 Q37 5 47 17" />
-            <path d="M11 13 Q16 8 22 14" />
-            <path d="M28 14 Q35 8 40 13" />
-        </svg>
-    `;
-
-    natureContainer.appendChild(bird);
-
-    setTimeout(() => {
-        bird.remove();
+    setTimeout(function () {
+        element.remove();
     }, duration * 1000 + 300);
 
 }
 
 
 // ==========================================
-// START ALL NATURE ANIMATIONS
+// 7. START NATURAL ANIMATIONS
 // ==========================================
 
 function startNatureAnimations() {
@@ -469,46 +346,53 @@ function startNatureAnimations() {
 
     natureStarted = true;
 
-    // Stop animations for visitors who request reduced motion
-    if (
-        window.matchMedia &&
-        window.matchMedia("(prefers-reduced-motion: reduce)").matches
-    ) {
-        return;
-    }
+    const reducedMotion = window.matchMedia &&
+        window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-    installNatureStyles();
+    if (reducedMotion) return;
 
-    // Gentle falling leaves and flower petals
-    const leafInterval = setInterval(() => {
-        createFallingLeaf();
-    }, 700);
-
-    // Birds fly across the screen occasionally
-    const birdInterval = setInterval(() => {
-        createFlyingBird();
-    }, 5000);
-
-    // Initial decorative petals and leaves
+    // A few decorations appear immediately.
     for (let i = 0; i < 12; i++) {
 
-        setTimeout(() => {
-            createFallingLeaf();
-        }, i * 180);
+        setTimeout(function () {
+            createFallingDecoration();
+        }, i * 250);
 
     }
 
-    // First bird group
-    setTimeout(createFlyingBird, 1200);
+    // Gentle, ongoing falling petals and leaves.
+    natureTimer = setInterval(function () {
 
-    // Keep references available if needed later
-    natureContainer.dataset.animations = "active";
+        const activeDecorations =
+            natureContainer.querySelectorAll(".petal, .falling-leaf").length;
+
+        // Prevent excessive elements on slower phones.
+        if (activeDecorations < 18) {
+            createFallingDecoration();
+        }
+
+    }, 1100);
 
 }
 
 
 // ==========================================
-// COUNTDOWN TIMER
+// 8. TWO BIRDS
+// ==========================================
+
+// The blue and yellow bird pair is included directly
+// in index.html as SVG artwork.
+// Its flight and wing animations are controlled by CSS.
+//
+// The body receives this class as the envelope opens:
+//
+// body.invitation-unlocked
+//
+// No additional bird elements are needed here.
+
+
+// ==========================================
+// 9. COUNTDOWN
 // ==========================================
 
 function updateCountdown() {
@@ -531,6 +415,7 @@ function updateCountdown() {
 
     const difference = weddingDate - now;
 
+
     if (difference <= 0) {
 
         daysElement.textContent = "00";
@@ -546,10 +431,13 @@ function updateCountdown() {
 
         if (countdownTimer) {
             clearInterval(countdownTimer);
+            countdownTimer = null;
         }
 
         return;
+
     }
+
 
     const days = Math.floor(
         difference / (1000 * 60 * 60 * 24)
@@ -567,6 +455,7 @@ function updateCountdown() {
         (difference / 1000) % 60
     );
 
+
     daysElement.textContent = String(days).padStart(2, "0");
 
     hoursElement.textContent = String(hours).padStart(2, "0");
@@ -578,21 +467,20 @@ function updateCountdown() {
 }
 
 
-// Start countdown immediately
+// Run countdown on page load.
 updateCountdown();
 
 countdownTimer = setInterval(updateCountdown, 1000);
 
 
 // ==========================================
-// FAMILY CONTACTS
+// 10. FAMILY CONTACTS
 // ==========================================
 
-// Edit the four contact numbers in index.html.
-// Use international format for tel: links.
-// No contact information is automatically collected.
+// Contact numbers are stored in index.html.
+// No forms, emails or databases are used.
 
 
 // ==========================================
-// END OF WEDDING INVITATION SCRIPT
+// END OF WEDDING INVITATION
 // ==========================================
