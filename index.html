@@ -1,34 +1,181 @@
 
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <meta name="theme-color" content="#f4eae4">
+    <meta name="theme-color" content="#f7eee8">
     <meta name="description" content="An Islamic wedding invitation celebrating Abdul Rafay and the daughter of Malik Babar Aftab.">
 
     <title>Abdul Rafay | Wedding Invitation</title>
 
-    <link rel="stylesheet" href="style.css?v=4">
+    <link rel="stylesheet" href="style.css?v=5">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@400;500;600;700&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@400;500;600;700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
 
+    <!-- Extra contrast and heart-seal refinement -->
+    <style>
+        :root {
+            --text: #493d39;
+            --muted: #71615b;
+            --rose-dark: #87565d;
+            --sage-dark: #405b4b;
+        }
+
+        body {
+            color: var(--text);
+        }
+
+        .eyebrow,
+        .opening-label,
+        .detail-heading,
+        .detail-item span,
+        .reference {
+            color: #87565d !important;
+        }
+
+        .message-text,
+        .hero-description,
+        .rsvp-description,
+        .location-card p,
+        .quran-intro {
+            color: #665852 !important;
+        }
+
+        .verse,
+        .couple-names,
+        .opening-content h1,
+        .message-section h2,
+        .details-section h2,
+        .location-section h2,
+        .quran-section h2,
+        .rsvp-section h2 {
+            color: #405b4b;
+        }
+
+        .open-button.heart-seal {
+            position: relative;
+            display: block;
+            width: 108px;
+            height: 108px;
+            margin: 27px auto 0;
+            padding: 0;
+            background: transparent;
+            border: 0;
+            box-shadow: none;
+            border-radius: 0;
+            cursor: pointer;
+            animation: heartBeat 1.9s ease-in-out infinite;
+            transition: transform .3s ease;
+        }
+
+        .heart-svg {
+            position: absolute;
+            inset: 4px;
+            width: calc(100% - 8px);
+            height: calc(100% - 8px);
+            overflow: visible;
+            filter: drop-shadow(0 5px 6px rgba(105, 65, 65, .25));
+        }
+
+        .seal-initials {
+            position: absolute;
+            top: 38%;
+            left: 0;
+            width: 100%;
+            text-align: center;
+            color: #fff9f0;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 18px;
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+
+        .seal-initials i {
+            color: #f5dfcd;
+            font-style: normal;
+            font-size: 13px;
+        }
+
+        .seal-open {
+            position: absolute;
+            top: 60%;
+            left: 0;
+            width: 100%;
+            text-align: center;
+            color: #ffede3;
+            font-size: 7px;
+            letter-spacing: 2px;
+        }
+
+        .open-button.heart-seal:hover {
+            transform: scale(1.12);
+            animation-play-state: paused;
+        }
+
+        .open-button.heart-seal:focus-visible {
+            outline: 2px solid #87565d;
+            outline-offset: 8px;
+        }
+
+        .tap-text {
+            color: #76565a !important;
+            font-size: 11px;
+            font-weight: 500;
+            margin-top: 15px;
+        }
+
+        @keyframes heartBeat {
+            0%, 100% { transform: scale(1); }
+            12% { transform: scale(1.08); }
+            24% { transform: scale(1); }
+            38% { transform: scale(1.05); }
+            52% { transform: scale(1); }
+        }
+
+        .venue-map {
+            width: min(600px, 100%);
+            margin: 28px auto 0;
+            padding: 8px;
+            background: #fffdf9;
+            border: 1px solid #e3d3c6;
+            box-shadow: 0 7px 22px rgba(75, 60, 48, .09);
+        }
+
+        .venue-map img {
+            display: block;
+            width: 100%;
+            height: auto;
+        }
+
+        .venue-map figcaption {
+            padding: 12px 8px 7px;
+            color: #405b4b;
+            font-family: 'Poppins', sans-serif;
+            font-size: 11px;
+            text-align: center;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .open-button.heart-seal {
+                animation: none;
+            }
+        }
+    </style>
 </head>
 
 <body>
 
-    <!-- Falling flowers, leaves and birds -->
+    <!-- FLOWERS, LEAVES AND BIRDS -->
     <div id="flowers-container" aria-hidden="true"></div>
 
 
-    <!-- =====================================
-         OPENING WEDDING INVITATION
-    ====================================== -->
+    <!-- ======================================
+         OPENING INVITATION
+    ======================================= -->
 
     <section class="opening-screen" id="openingScreen">
 
@@ -36,12 +183,10 @@
 
             <div class="card-border"></div>
 
-            <!-- Decorative corners -->
             <div class="corner corner-tl">❧</div>
             <div class="corner corner-tr">❧</div>
             <div class="corner corner-bl">❧</div>
             <div class="corner corner-br">❧</div>
-
 
             <div class="opening-content">
 
@@ -49,62 +194,73 @@
                     بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ
                 </p>
 
-                <div class="ornament-line">
-                    ❀
-                </div>
+                <div class="ornament-line">❀</div>
 
                 <p class="opening-label">
                     WITH THE BLESSINGS OF ALLAH
                 </p>
 
                 <h1>
-                    Wedding<br>
-                    Invitation
+                    Wedding<br>Invitation
                 </h1>
 
                 <p class="opening-subtitle">
                     A beautiful beginning, a blessed journey.
                 </p>
 
-
                 <div class="opening-names">
-
                     <span>Abdul Rafay</span>
-
                     <span class="ampersand">&</span>
-
                     <span>
                         Daughter of<br>
                         Malik Babar Aftab
                     </span>
-
                 </div>
-
 
                 <div class="opening-date">
                     26 JANUARY 2027
                 </div>
 
-
-                <!-- Click the seal to open -->
+                <!-- HEART-SHAPED WAX SEAL -->
                 <button
-                    class="open-button"
+                    class="open-button heart-seal"
                     id="openButton"
                     type="button"
-                    aria-label="Open wedding invitation"
+                    aria-label="Tap the heart seal to open the wedding invitation"
                 >
-                    <span>UNLOCK INVITATION</span>
-                    <span class="button-arrow">♡</span>
+                    <svg viewBox="0 0 100 92" class="heart-svg" aria-hidden="true">
+                        <defs>
+                            <linearGradient id="heartWax" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#d49a99"/>
+                                <stop offset="55%" stop-color="#b8757b"/>
+                                <stop offset="100%" stop-color="#945b65"/>
+                            </linearGradient>
+                        </defs>
+
+                        <path
+                            d="M50 86 C42 78 12 57 12 34
+                               C12 18 24 9 37 9
+                               C45 9 50 14 50 23
+                               C50 14 57 9 65 9
+                               C78 9 89 19 89 34
+                               C89 57 61 78 50 86Z"
+                            fill="url(#heartWax)"
+                            stroke="#dfb4a8"
+                            stroke-width="2"
+                        />
+                    </svg>
+
+                    <span class="seal-initials">R <i>&</i> M</span>
+                    <span class="seal-open">OPEN</span>
                 </button>
 
                 <p class="tap-text">
-                    Please tap the seal to open
+                    ♡ Tap the heart to open your invitation ♡
                 </p>
 
             </div>
 
         </div>
-
 
         <div class="opening-footer">
             MADE WITH LOVE & DUAS
@@ -114,9 +270,9 @@
 
 
 
-    <!-- =====================================
-         MAIN WEDDING WEBSITE
-    ====================================== -->
+    <!-- ======================================
+         MAIN WEBSITE
+    ======================================= -->
 
     <main id="invitation" class="invitation hidden">
 
@@ -130,48 +286,33 @@
             </a>
 
             <div class="nav-links">
-
                 <a href="#home">Home</a>
-
                 <a href="#details">Details</a>
-
                 <a href="#location">Location</a>
-
                 <a href="#rsvp">RSVP</a>
-
             </div>
 
         </nav>
 
 
 
-        <!-- =====================================
-             HERO SECTION
-        ====================================== -->
+        <!-- HERO -->
 
         <header class="hero" id="home">
 
             <div class="hero-inner">
 
-                <div class="hero-ornament">
-                    ❧ ❀ ❧
-                </div>
-
+                <div class="hero-ornament">❧ ❀ ❧</div>
 
                 <p class="arabic hero-bismillah">
                     بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ
                 </p>
 
-
                 <p class="eyebrow">
                     IN THE NAME OF ALLAH, THE MOST MERCIFUL
                 </p>
 
-
-                <h1>
-                    Wedding Invitation
-                </h1>
-
+                <h1>Wedding Invitation</h1>
 
                 <p class="hero-description">
                     With the blessings of Allah Almighty
@@ -180,50 +321,30 @@
                     new beginning.
                 </p>
 
-
                 <div class="separator">
-
                     <span></span>
-
                     ❀
-
                     <span></span>
-
                 </div>
-
-
-
-                <!-- Names -->
 
                 <div class="couple-names">
 
-                    <h2>
-                        Abdul Rafay
-                    </h2>
+                    <h2>Abdul Rafay</h2>
 
-                    <div class="name-ampersand">
-                        &
-                    </div>
+                    <div class="name-ampersand">&</div>
 
                     <h2>
                         Daughter of
-
-                        <small>
-                            Malik Babar Aftab
-                        </small>
+                        <small>Malik Babar Aftab</small>
                     </h2>
 
                 </div>
-
 
                 <p class="nikah-label">
                     ON THE OCCASION OF THEIR NIKAH
                 </p>
 
-
-                <div class="hero-bottom-flower">
-                    ✿
-                </div>
+                <div class="hero-bottom-flower">✿</div>
 
             </div>
 
@@ -231,21 +352,13 @@
 
 
 
-        <!-- =====================================
-             INVITATION MESSAGE
-        ====================================== -->
+        <!-- INVITATION MESSAGE -->
 
         <section class="message-section">
 
-            <p class="eyebrow">
-                A BEAUTIFUL BEGINNING
-            </p>
+            <p class="eyebrow">A BEAUTIFUL BEGINNING</p>
 
-
-            <h2>
-                Two Families, One Celebration
-            </h2>
-
+            <h2>Two Families, One Celebration</h2>
 
             <p class="message-text">
                 By the grace of Allah, two families come
@@ -256,81 +369,52 @@
                 our happiness.
             </p>
 
-
             <p class="message-dua">
                 Your presence and heartfelt duas will make
                 this day even more memorable.
             </p>
 
-
-            <div class="small-ornament">
-                ❧ ❀ ❧
-            </div>
+            <div class="small-ornament">❧ ❀ ❧</div>
 
         </section>
 
 
 
-        <!-- =====================================
-             COUNTDOWN
-        ====================================== -->
+        <!-- COUNTDOWN -->
 
         <section class="countdown-section">
 
-            <p class="eyebrow">
-                SAVE THE DATE
-            </p>
+            <p class="eyebrow">SAVE THE DATE</p>
 
-
-            <h2>
-                Our Special Day
-            </h2>
-
+            <h2>Our Special Day</h2>
 
             <p class="countdown-subtitle">
                 The celebration begins in
             </p>
 
-
             <div class="countdown">
 
                 <div class="time-box">
-
                     <span id="days">00</span>
-
                     <small>DAYS</small>
-
                 </div>
 
-
                 <div class="time-box">
-
                     <span id="hours">00</span>
-
                     <small>HOURS</small>
-
                 </div>
 
-
                 <div class="time-box">
-
                     <span id="minutes">00</span>
-
                     <small>MINUTES</small>
-
                 </div>
 
-
                 <div class="time-box">
-
                     <span id="seconds">00</span>
-
                     <small>SECONDS</small>
-
                 </div>
 
             </div>
-
 
             <p class="countdown-date">
                 26 JANUARY 2027 • 7:00 PM
@@ -340,101 +424,59 @@
 
 
 
-        <!-- =====================================
-             WEDDING DETAILS
-        ====================================== -->
+        <!-- WEDDING DETAILS -->
 
         <section class="details-section" id="details">
 
-            <p class="eyebrow">
-                WE INVITE YOU TO JOIN US
-            </p>
+            <p class="eyebrow">WE INVITE YOU TO JOIN US</p>
 
-
-            <h2>
-                Wedding Details
-            </h2>
-
+            <h2>Wedding Details</h2>
 
             <div class="details-card">
 
-                <div class="detail-decoration">
-                    ❀
-                </div>
-
+                <div class="detail-decoration">❀</div>
 
                 <p class="detail-heading">
                     THE WEDDING CELEBRATION
                 </p>
 
-
-
-                <!-- DATE -->
-
                 <div class="detail-item">
 
-                    <div class="detail-icon">
-                        ✧
-                    </div>
+                    <div class="detail-icon">✧</div>
 
                     <span>DATE</span>
 
-                    <h3>
-                        Tuesday, 26 January 2027
-                    </h3>
+                    <h3>Tuesday, 26 January 2027</h3>
 
                 </div>
 
-
                 <div class="detail-divider"></div>
-
-
-
-                <!-- TIME -->
 
                 <div class="detail-item">
 
-                    <div class="detail-icon">
-                        ◷
-                    </div>
+                    <div class="detail-icon">◷</div>
 
                     <span>TIME</span>
 
-                    <h3>
-                        7:00 PM
-                    </h3>
+                    <h3>7:00 PM</h3>
 
-                    <p>
-                        Pakistan Standard Time
-                    </p>
+                    <p>Pakistan Standard Time</p>
 
                 </div>
-
 
                 <div class="detail-divider"></div>
 
-
-
-                <!-- VENUE -->
-
                 <div class="detail-item">
 
-                    <div class="detail-icon">
-                        ⌖
-                    </div>
+                    <div class="detail-icon">⌖</div>
 
                     <span>VENUE</span>
 
-                    <h3>
-                        De Flores Wedding Hall
-                    </h3>
+                    <h3>De Flores Wedding Hall</h3>
 
                 </div>
 
-
-                <div class="detail-decoration bottom-decoration">
-                    ❀
-                </div>
+                <div class="detail-decoration bottom-decoration">❀</div>
 
             </div>
 
@@ -442,47 +484,29 @@
 
 
 
-        <!-- =====================================
-             LOCATION AND DIRECTIONS
-        ====================================== -->
+        <!-- LOCATION AND MAP -->
 
         <section class="location-section" id="location">
 
-            <p class="eyebrow">
-                JOIN US AT
-            </p>
+            <p class="eyebrow">JOIN US AT</p>
 
-
-            <h2>
-                Find the Venue
-            </h2>
-
+            <h2>Find the Venue</h2>
 
             <p>
                 We look forward to welcoming you at
                 De Flores Wedding Hall.
             </p>
 
-
-
             <div class="location-card">
 
-                <div class="location-icon">
-                    ⌖
-                </div>
+                <div class="location-icon">⌖</div>
 
-
-                <h3>
-                    De Flores Wedding Hall
-                </h3>
-
+                <h3>De Flores Wedding Hall</h3>
 
                 <p>
                     Your presence will make the occasion
                     even more special.
                 </p>
-
-
 
                 <a
                     href="https://share.google/KrstZSpUwrNo19Ofd"
@@ -490,11 +514,25 @@
                     rel="noopener noreferrer"
                     class="direction-button"
                 >
-                    GET DIRECTIONS
-
-                    <span>↗</span>
-
+                    GET DIRECTIONS <span>↗</span>
                 </a>
+
+                <!-- YOUR MAP SCREENSHOT -->
+                <figure class="venue-map">
+
+                    <img
+                        src="venue-map.webp"
+                        alt="Map showing De Flores Marquee in Johar Town, Lahore"
+                        loading="lazy"
+                        width="515"
+                        height="444"
+                    >
+
+                    <figcaption>
+                        De Flores Marquee · Johar Town, Lahore
+                    </figcaption>
+
+                </figure>
 
             </div>
 
@@ -502,57 +540,32 @@
 
 
 
-        <!-- =====================================
-             QURAN VERSES
-        ====================================== -->
+        <!-- QURAN VERSES -->
 
         <section class="quran-section">
 
-            <p class="eyebrow">
-                WORDS OF ALLAH
-            </p>
+            <p class="eyebrow">WORDS OF ALLAH</p>
 
-
-            <h2>
-                A Blessing for the Journey
-            </h2>
-
+            <h2>A Blessing for the Journey</h2>
 
             <p class="quran-intro">
                 May this new beginning be filled with
                 love, mercy and barakah.
             </p>
 
-
-
-            <!-- VERSE ONE -->
-
             <div class="verse-card">
 
-                <div class="verse-number">
-                    01
-                </div>
-
+                <div class="verse-number">01</div>
 
                 <p class="arabic verse">
-
                     وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم
-
                     مِّنْ أَنفُسِكُمْ أَزْوَاجًا
-
                     لِّتَسْكُنُوا إِلَيْهَا
-
                     وَجَعَلَ بَيْنَكُم مَّوَدَّةً
-
                     وَرَحْمَةً
-
                 </p>
 
-
-                <div class="verse-divider">
-                    ❧
-                </div>
-
+                <div class="verse-divider">❧</div>
 
                 <p class="translation">
                     "And among His signs is that He created
@@ -562,41 +575,24 @@
                     and mercy."
                 </p>
 
-
                 <span class="reference">
                     SURAH AR-RUM • 30:21
                 </span>
 
             </div>
 
-
-
-            <!-- VERSE TWO -->
-
             <div class="verse-card">
 
-                <div class="verse-number">
-                    02
-                </div>
-
+                <div class="verse-number">02</div>
 
                 <p class="arabic verse">
-
                     رَبَّنَا هَبْ لَنَا مِنْ
-
                     أَزْوَاجِنَا وَذُرِّيَّاتِنَا
-
                     قُرَّةَ أَعْيُنٍ
-
                     وَاجْعَلْنَا لِلْمُتَّقِينَ إِمَامًا
-
                 </p>
 
-
-                <div class="verse-divider">
-                    ❧
-                </div>
-
+                <div class="verse-divider">❧</div>
 
                 <p class="translation">
                     "Our Lord, grant us from among our
@@ -604,7 +600,6 @@
                     eyes, and make us an example for
                     the righteous."
                 </p>
-
 
                 <span class="reference">
                     SURAH AL-FURQAN • 25:74
@@ -616,21 +611,13 @@
 
 
 
-        <!-- =====================================
-             RSVP AND FAMILY CONTACTS
-        ====================================== -->
+        <!-- RSVP AND FAMILY CONTACTS -->
 
         <section class="rsvp-section" id="rsvp">
 
-            <p class="eyebrow">
-                KINDLY RESPOND
-            </p>
+            <p class="eyebrow">KINDLY RESPOND</p>
 
-
-            <h2>
-                We Look Forward to Welcoming You
-            </h2>
-
+            <h2>We Look Forward to Welcoming You</h2>
 
             <p class="rsvp-description">
                 Your presence and duas mean a lot to us.
@@ -640,129 +627,43 @@
                 family members.
             </p>
 
-
-
             <div class="contact-grid">
 
-
-                <!-- CONTACT 1 -->
-
                 <div class="contact-card">
-
-                    <div class="contact-flower">
-                        ✧
-                    </div>
-
-
-                    <h3>
-                        MALIK BABAR AFTAB
-                    </h3>
-
-
-                    <p>
-                        For RSVP & Information
-                    </p>
-
-
-                    <a
-                        href="tel:+923004471171"
-                        class="contact-number"
-                    >
+                    <div class="contact-flower">✧</div>
+                    <h3>MALIK BABAR AFTAB</h3>
+                    <p>For RSVP & Information</p>
+                    <a href="tel:+923004471171" class="contact-number">
                         0300-4471171
                     </a>
-
                 </div>
 
-
-
-                <!-- CONTACT 2 -->
-
                 <div class="contact-card">
-
-                    <div class="contact-flower">
-                        ✧
-                    </div>
-
-
-                    <h3>
-                        SOHAIB DOGER
-                    </h3>
-
-
-                    <p>
-                        For RSVP & Information
-                    </p>
-
-
-                    <a
-                        href="tel:+923071000122"
-                        class="contact-number"
-                    >
+                    <div class="contact-flower">✧</div>
+                    <h3>SOHAIB DOGER</h3>
+                    <p>For RSVP & Information</p>
+                    <a href="tel:+923071000122" class="contact-number">
                         0307-1000122
                     </a>
-
                 </div>
 
-
-
-                <!-- CONTACT 3 -->
-
                 <div class="contact-card">
-
-                    <div class="contact-flower">
-                        ✧
-                    </div>
-
-
-                    <h3>
-                        MALIK YAHYA AFTAB
-                    </h3>
-
-
-                    <p>
-                        For RSVP & Information
-                    </p>
-
-
-                    <a
-                        href="tel:+923144877647"
-                        class="contact-number"
-                    >
+                    <div class="contact-flower">✧</div>
+                    <h3>MALIK YAHYA AFTAB</h3>
+                    <p>For RSVP & Information</p>
+                    <a href="tel:+923144877647" class="contact-number">
                         0314-4877647
                     </a>
-
                 </div>
-
-
-
-                <!-- CONTACT 4 -->
 
                 <div class="contact-card">
-
-                    <div class="contact-flower">
-                        ✧
-                    </div>
-
-
-                    <h3>
-                        MALIK MUSA AFTAB
-                    </h3>
-
-
-                    <p>
-                        For RSVP & Information
-                    </p>
-
-
-                    <a
-                        href="tel:+923144877697"
-                        class="contact-number"
-                    >
+                    <div class="contact-flower">✧</div>
+                    <h3>MALIK MUSA AFTAB</h3>
+                    <p>For RSVP & Information</p>
+                    <a href="tel:+923144877697" class="contact-number">
                         0314-4877697
                     </a>
-
                 </div>
-
 
             </div>
 
@@ -770,26 +671,15 @@
 
 
 
-        <!-- =====================================
-             FINAL MESSAGE
-        ====================================== -->
+        <!-- FINAL MESSAGE -->
 
         <section class="final-section">
 
-            <div class="final-ornament">
-                ❧ ❀ ❧
-            </div>
+            <div class="final-ornament">❧ ❀ ❧</div>
 
+            <p class="eyebrow">WITH LOVE & GRATITUDE</p>
 
-            <p class="eyebrow">
-                WITH LOVE & GRATITUDE
-            </p>
-
-
-            <h2>
-                Your Presence Is Our Blessing
-            </h2>
-
+            <h2>Your Presence Is Our Blessing</h2>
 
             <p class="final-text">
                 May Allah bless this beautiful union
@@ -797,24 +687,15 @@
                 and barakah.
             </p>
 
-
-            <div class="ameen">
-                Ameen ♡
-            </div>
-
+            <div class="ameen">Ameen ♡</div>
 
             <div class="final-divider"></div>
 
-
-            <h3>
-                Abdul Rafay & his Bride
-            </h3>
-
+            <h3>Abdul Rafay & his Bride</h3>
 
             <p class="family-footer">
                 Along with the MALIK Family
             </p>
-
 
             <p class="final-date">
                 26 • 01 • 2027
@@ -824,36 +705,24 @@
 
 
 
-        <!-- =====================================
-             FOOTER
-        ====================================== -->
+        <!-- FOOTER -->
 
         <footer class="footer">
 
-            <p>
-                MADE WITH LOVE & DUAS
-            </p>
+            <p>MADE WITH LOVE & DUAS</p>
 
+            <div>❀</div>
 
-            <div>
-                ❀
-            </div>
-
-
-            <small>
-                © 2027 • Wedding Invitation
-            </small>
+            <small>© 2027 • Wedding Invitation</small>
 
         </footer>
 
     </main>
 
 
-
     <!-- JAVASCRIPT -->
 
-    <script src="script.js?v=4"></script>
+    <script src="script.js?v=5"></script>
 
 </body>
-
 </html>
