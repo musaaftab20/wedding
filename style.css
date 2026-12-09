@@ -1509,3 +1509,135 @@ h1, h2, h3 {
     }
 
 }
+
+/* =========================================
+   FINAL ENVELOPE SPACING FIX
+========================================= */
+
+/* Keep the letter fully inside the envelope */
+.envelope {
+    height: 310px !important;
+    overflow: visible;
+}
+
+.envelope-letter {
+    top: 8px !important;
+    height: 245px !important;
+    transform: translateY(42px) !important;
+    padding: 15px 12px !important;
+    justify-content: center;
+}
+
+/* Letter rises when envelope opens */
+.envelope.opened .envelope-letter {
+    transform: translateY(-105px) !important;
+}
+
+/* Heart text spacing */
+.seal-initials {
+    top: 33% !important;
+    font-size: 24px !important;
+    line-height: 1.2 !important;
+}
+
+.seal-open {
+    top: 65% !important;
+    font-size: 8px !important;
+    line-height: 1.4 !important;
+    letter-spacing: 2px !important;
+}
+
+/* Instruction is clearly below envelope */
+.seal-instruction {
+    display: block !important;
+    position: relative;
+    width: 100%;
+    margin: 25px auto 0 !important;
+    padding: 0 8px;
+    text-align: center;
+    line-height: 1.8 !important;
+    white-space: normal;
+    overflow-wrap: normal;
+    color: #70494c !important;
+    font-size: 11px !important;
+}
+
+/* Give the opening screen enough room */
+.envelope-scene {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0;
+    padding: 15px 0 25px !important;
+}
+
+.envelope-heading {
+    margin-bottom: 20px !important;
+}
+
+/* =========================================
+   MOBILE FIX
+========================================= */
+
+@media (max-width: 520px) {
+
+    .envelope {
+        height: 285px !important;
+    }
+
+    .envelope-back,
+    .envelope-pocket {
+        top: 30px !important;
+    }
+
+    .envelope-flap {
+        top: 30px !important;
+        height: 145px !important;
+    }
+
+    .envelope-letter {
+        top: 7px !important;
+        height: 225px !important;
+        transform: translateY(43px) !important;
+        padding: 12px 9px !important;
+    }
+
+    .envelope.opened .envelope-letter {
+        transform: translateY(-100px) !important;
+    }
+
+    .envelope-letter h1 {
+        font-size: 25px !important;
+    }
+
+    .envelope-letter p:not(.arabic) {
+        font-size: 17px !important;
+    }
+
+    .heart-seal {
+        width: 133px !important;
+        height: 123px !important;
+    }
+
+    .seal-initials {
+        font-size: 22px !important;
+    }
+
+    .seal-open {
+        top: 65% !important;
+        font-size: 7px !important;
+    }
+
+    .seal-instruction {
+        margin-top: 22px !important;
+        max-width: 320px;
+        font-size: 10px !important;
+    }
+
+    .envelope-heading {
+        margin-bottom: 15px !important;
+        font-size: 9px !important;
+    }
+
+}
