@@ -37,74 +37,84 @@ let musicButton = null;
 let musicPlaying = false;
 
 
+
 // ==========================================
-// 3. OPEN THE ENVELOPE
+// 3. OPEN THE ENVELOPE — CLICK FIX
 // ==========================================
+
+const openButton = document.getElementById("openButton");
+const openingScreen = document.getElementById("openingScreen");
+const openingCard = document.getElementById("openingCard");
+const invitation = document.getElementById("invitation");
+
+let invitationOpened = false;
 
 if (openingScreen) {
     document.body.style.overflow = "hidden";
 }
 
 if (openButton) {
-    openButton.addEventListener("click", openInvitation);
-}
 
-function openInvitation() {
+    openButton.disabled = false;
 
-    if (invitationOpened) return;
+    openButton.addEventListener("click", function (event) {
 
-    invitationOpened = true;
+        event.preventDefault();
+        event.stopPropagation();
 
-    openButton.disabled = true;
+        if (invitationOpened) return;
 
-    openButton.setAttribute("aria-busy", "true");
+        invitationOpened = true;
+        openButton.disabled = true;
 
-    // Start the music directly from the visitor's click.
-    startBackgroundMusic();
+        // Start music after the visitor's click.
+        if (typeof startBackgroundMusic === "function") {
+            startBackgroundMusic();
+        }
 
-    // Open the envelope and lift the letter.
-    if (openingCard) {
-        openingCard.classList.add("opened");
-    }
+        // Open the envelope flap.
+        if (openingCard) {
+            openingCard.classList.add("opened");
+        }
 
-    // Begin the bird flight as the envelope opens.
-    setTimeout(function () {
+        // Animate the two birds.
         document.body.classList.add("invitation-unlocked");
-    }, 650);
 
+        // Reveal the wedding invitation.
+        setTimeout(function () {
 
-    // Reveal the main invitation after the envelope animation.
-    setTimeout(function () {
+            if (invitation) {
+                invitation.classList.remove("hidden");
+            }
 
-        if (invitation) {
-            invitation.classList.remove("hidden");
-            invitation.classList.add("invitation-open");
-        }
+            if (openingScreen) {
+                openingScreen.classList.add("is-opening");
+            }
 
-        if (openingScreen) {
-            openingScreen.classList.add("is-opening");
-        }
+            document.body.style.overflow = "auto";
 
-        document.body.style.overflow = "auto";
+            if (typeof startNatureAnimations === "function") {
+                startNatureAnimations();
+            }
 
-        startNatureAnimations();
+            if (typeof updateCountdown === "function") {
+                updateCountdown();
+            }
 
-        updateCountdown();
+        }, 1000);
 
-    }, 1000);
+        // Remove opening screen.
+        setTimeout(function () {
 
+            if (openingScreen) {
+                openingScreen.style.display = "none";
+            }
 
-    // Remove the opening screen completely.
-    setTimeout(function () {
+        }, 2050);
 
-        if (openingScreen) {
-            openingScreen.style.display = "none";
-        }
-
-    }, 2050);
+    });
 
 }
-
 
 // ==========================================
 // 4. ASMA-UL-HUSNA BACKGROUND SOUND
