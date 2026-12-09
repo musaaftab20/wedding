@@ -1439,3 +1439,40 @@ body.invitation-unlocked .bird-pair {
         width: 65px !important;
     }
 }
+
+
+/* FINAL CLICK FIX — HEART SEAL MUST BE ON TOP */
+
+.envelope {
+    position: relative !important;
+    isolation: isolate;
+}
+
+.envelope-back,
+.envelope-pocket,
+.envelope-flap {
+    pointer-events: none !important;
+}
+
+.heart-seal {
+    position: absolute !important;
+    z-index: 100 !important;
+    pointer-events: auto !important;
+    cursor: pointer !important;
+    touch-action: manipulation;
+}
+
+.heart-seal::before,
+.heart-seal::after {
+    pointer-events: none !important;
+}
+
+.opening-screen,
+.envelope-scene {
+    pointer-events: auto;
+}
+
+#flowers-container {
+    pointer-events: none !important;
+    z-index: 90 !important;
+}
