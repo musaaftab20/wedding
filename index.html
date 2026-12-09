@@ -4,29 +4,30 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#f7eee8">
+    <meta name="theme-color" content="#f5eae3">
     <meta name="description" content="An Islamic wedding invitation celebrating Abdul Rafay and the daughter of Malik Babar Aftab.">
 
     <title>Abdul Rafay | Wedding Invitation</title>
 
-    <link rel="stylesheet" href="style.css?v=5">
+    <link rel="stylesheet" href="style.css?v=6">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@400;500;600;700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
 
-    <!-- Extra contrast and heart-seal refinement -->
+    <!-- FINAL PAGE DETAILS AND ANIMATIONS -->
     <style>
         :root {
-            --text: #493d39;
-            --muted: #71615b;
-            --rose-dark: #87565d;
-            --sage-dark: #405b4b;
+            --text: #493d38;
+            --muted: #6c5c55;
+            --rose-dark: #815158;
+            --sage-dark: #405b49;
         }
 
         body {
             color: var(--text);
+            background: #faf5ef;
         }
 
         .eyebrow,
@@ -34,7 +35,8 @@
         .detail-heading,
         .detail-item span,
         .reference {
-            color: #87565d !important;
+            color: #815158 !important;
+            font-weight: 600;
         }
 
         .message-text,
@@ -42,126 +44,447 @@
         .rsvp-description,
         .location-card p,
         .quran-intro {
-            color: #665852 !important;
+            color: #63534d !important;
         }
 
-        .verse,
         .couple-names,
+        .hero h1,
         .opening-content h1,
         .message-section h2,
         .details-section h2,
         .location-section h2,
         .quran-section h2,
         .rsvp-section h2 {
-            color: #405b4b;
+            color: #405b49;
         }
 
-        .open-button.heart-seal {
+        /* Opening screen */
+
+        .opening-screen {
+            background:
+                radial-gradient(ellipse at 10% 15%, #ead4ce, transparent 42%),
+                radial-gradient(ellipse at 90% 85%, #dce6d7, transparent 40%),
+                #f5eae3 !important;
+            overflow: hidden;
+        }
+
+        .envelope-scene {
+            width: min(430px, 94vw);
             position: relative;
-            display: block;
-            width: 108px;
-            height: 108px;
-            margin: 27px auto 0;
-            padding: 0;
-            background: transparent;
-            border: 0;
-            box-shadow: none;
-            border-radius: 0;
+            text-align: center;
+            padding: 12px 0 15px;
+            animation: sceneAppear 1s ease both;
+        }
+
+        .envelope-heading {
+            color: #815158;
+            font-size: 10px;
+            letter-spacing: 3px;
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+
+        .envelope {
+            position: relative;
+            width: 100%;
+            height: 350px;
+            perspective: 1100px;
+            isolation: isolate;
+        }
+
+        /* Letter resting inside */
+
+        .envelope-letter {
+            position: absolute;
+            z-index: 1;
+            left: 8%;
+            width: 84%;
+            top: 35px;
+            height: 305px;
+            padding: 22px 15px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: #fffdf8;
+            border: 1px solid #e2d2c4;
+            box-shadow: 0 2px 10px rgba(80, 55, 45, .08);
+            transition:
+                transform 1s cubic-bezier(.2,.75,.2,1),
+                box-shadow .8s ease;
+        }
+
+        .envelope-letter .arabic {
+            color: #405b49;
+            font-size: 18px;
+            margin-bottom: 12px;
+        }
+
+        .letter-heading {
+            color: #815158;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 30px;
+            line-height: 1;
+        }
+
+        .letter-names {
+            color: #405b49;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 18px;
+            line-height: 1.3;
+            margin-top: 13px;
+        }
+
+        .letter-date {
+            color: #815158;
+            font-size: 9px;
+            letter-spacing: 2px;
+            margin-top: 13px;
+        }
+
+        .letter-flower {
+            color: #b47d7c;
+            font-size: 20px;
+            margin: 8px 0;
+        }
+
+        /* Main envelope */
+
+        .envelope-back {
+            position: absolute;
+            inset: 78px 0 0;
+            z-index: 2;
+            border: 1px solid #d8bcb2;
+            border-radius: 3px;
+            background: #e7cdc5;
+            box-shadow: 0 18px 38px rgba(91, 59, 54, .15);
+        }
+
+        .envelope-pocket {
+            position: absolute;
+            inset: 78px 0 0;
+            z-index: 3;
+            background: linear-gradient(140deg, #e9cfc6, #dcbab4);
+            border-radius: 2px;
+            clip-path: polygon(0 0, 50% 60%, 100% 0, 100% 100%, 0 100%);
+            transition:
+                transform .85s ease,
+                opacity .7s ease;
+        }
+
+        .envelope-flap {
+            position: absolute;
+            top: 78px;
+            left: 0;
+            width: 100%;
+            height: 190px;
+            z-index: 4;
+            background: linear-gradient(145deg, #f0d9d0, #dfc1b8);
+            clip-path: polygon(0 0, 100% 0, 50% 100%);
+            transform-origin: top center;
+            transition: transform .8s cubic-bezier(.2,.75,.2,1);
+            backface-visibility: visible;
+            filter: drop-shadow(0 3px 3px rgba(100,60,55,.08));
+        }
+
+        /* Heart wax seal */
+
+        .heart-seal {
+            position: absolute !important;
+            z-index: 6 !important;
+            top: 48% !important;
+            left: 50% !important;
+            transform: translate(-50%, -50%) !important;
+            width: 155px !important;
+            height: 145px !important;
+            display: block !important;
+            margin: 0 !important;
+            padding: 0 !important;
+            background: transparent !important;
+            border: 0 !important;
+            border-radius: 0 !important;
+            box-shadow: none !important;
             cursor: pointer;
             animation: heartBeat 1.9s ease-in-out infinite;
-            transition: transform .3s ease;
+            transition: opacity .45s ease, filter .3s ease !important;
         }
 
         .heart-svg {
             position: absolute;
-            inset: 4px;
-            width: calc(100% - 8px);
-            height: calc(100% - 8px);
+            inset: 0;
+            width: 100%;
+            height: 100%;
             overflow: visible;
-            filter: drop-shadow(0 5px 6px rgba(105, 65, 65, .25));
+            filter: drop-shadow(0 7px 8px rgba(104, 53, 62, .28));
         }
 
         .seal-initials {
             position: absolute;
-            top: 38%;
+            top: 37%;
             left: 0;
             width: 100%;
+            color: #fff9ef;
             text-align: center;
-            color: #fff9f0;
             font-family: 'Cormorant Garamond', serif;
-            font-size: 18px;
+            font-size: 25px;
             font-weight: 600;
             letter-spacing: 1px;
+            text-shadow: 0 1px 3px rgba(80, 40, 45, .2);
         }
 
         .seal-initials i {
-            color: #f5dfcd;
             font-style: normal;
-            font-size: 13px;
+            color: #f9dfcf;
+            font-size: 16px;
         }
 
         .seal-open {
             position: absolute;
-            top: 60%;
+            top: 59%;
             left: 0;
             width: 100%;
+            color: #fff0e5;
             text-align: center;
-            color: #ffede3;
-            font-size: 7px;
+            font-size: 8px;
+            font-weight: 600;
             letter-spacing: 2px;
         }
 
-        .open-button.heart-seal:hover {
-            transform: scale(1.12);
+        .heart-seal:hover {
             animation-play-state: paused;
+            filter: brightness(1.08);
         }
 
-        .open-button.heart-seal:focus-visible {
-            outline: 2px solid #87565d;
-            outline-offset: 8px;
-        }
-
-        .tap-text {
-            color: #76565a !important;
-            font-size: 11px;
-            font-weight: 500;
-            margin-top: 15px;
+        .heart-seal:focus-visible {
+            outline: 2px solid #815158;
+            outline-offset: 9px;
         }
 
         @keyframes heartBeat {
-            0%, 100% { transform: scale(1); }
-            12% { transform: scale(1.08); }
-            24% { transform: scale(1); }
-            38% { transform: scale(1.05); }
-            52% { transform: scale(1); }
+            0%, 100% { transform: translate(-50%, -50%) scale(1); }
+            15% { transform: translate(-50%, -50%) scale(1.09); }
+            30% { transform: translate(-50%, -50%) scale(1); }
+            45% { transform: translate(-50%, -50%) scale(1.06); }
+            60% { transform: translate(-50%, -50%) scale(1); }
         }
+
+        .seal-instruction {
+            margin-top: 5px;
+            color: #70494c;
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: .4px;
+            animation: instructionPulse 2s ease-in-out infinite;
+        }
+
+        .seal-instruction span {
+            color: #a96e72;
+        }
+
+        @keyframes instructionPulse {
+            0%, 100% { opacity: .7; }
+            50% { opacity: 1; }
+        }
+
+        .opening-footer {
+            color: #815158 !important;
+        }
+
+        /* Envelope unlock sequence */
+
+        .envelope.opened .envelope-flap {
+            transform: rotateX(180deg);
+        }
+
+        .envelope.opened .envelope-letter {
+            z-index: 5;
+            transform: translateY(-155px);
+            box-shadow: 0 15px 35px rgba(80, 55, 45, .14);
+        }
+
+        .envelope.opened .envelope-pocket {
+            transform: translateY(85px);
+            opacity: 0;
+        }
+
+        .envelope.opened .heart-seal {
+            opacity: 0;
+            animation: none;
+        }
+
+        .envelope.opened {
+            animation: envelopeUnlock .7s ease both;
+        }
+
+        @keyframes envelopeUnlock {
+            0% { transform: scale(1); }
+            45% { transform: scale(1.035); }
+            100% { transform: scale(.98); }
+        }
+
+        @keyframes sceneAppear {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Cute pair of flying birds */
+
+        #flowers-container .bird-pair {
+            position: absolute;
+            z-index: 3;
+            top: 65px;
+            left: 0;
+            width: 105px;
+            height: 65px;
+            opacity: 0;
+            pointer-events: none;
+            transform: translateX(-130px);
+            animation: birdsAcross 23s linear infinite;
+            animation-play-state: paused;
+            will-change: transform, opacity;
+        }
+
+        body.invitation-unlocked #flowers-container .bird-pair {
+            animation-play-state: running;
+        }
+
+        .bird-pair svg {
+            width: 105px;
+            height: 65px;
+            overflow: visible;
+        }
+
+        .bird-wing {
+            transform-box: fill-box;
+            transform-origin: center;
+            animation: wingFlap .65s ease-in-out infinite alternate;
+        }
+
+        .bird-wing.second {
+            animation-delay: .15s;
+        }
+
+        @keyframes wingFlap {
+            from { transform: rotate(-9deg); }
+            to { transform: rotate(17deg); }
+        }
+
+        @keyframes birdsAcross {
+            0% {
+                transform: translateX(-130px) translateY(0);
+                opacity: 0;
+            }
+            7% { opacity: 1; }
+            25% { transform: translateX(25vw) translateY(-9px); }
+            50% { transform: translateX(50vw) translateY(4px); }
+            75% { transform: translateX(75vw) translateY(-8px); }
+            93% { opacity: 1; }
+            100% {
+                transform: translateX(calc(100vw + 140px)) translateY(3px);
+                opacity: 0;
+            }
+        }
+
+        /* Hide old single outline bird from older script */
+        #flowers-container .flying-bird {
+            display: none !important;
+        }
+
+        /* Map screenshot */
 
         .venue-map {
             width: min(600px, 100%);
             margin: 28px auto 0;
-            padding: 8px;
-            background: #fffdf9;
-            border: 1px solid #e3d3c6;
-            box-shadow: 0 7px 22px rgba(75, 60, 48, .09);
+            padding: 7px;
+            background: #fffdf8;
+            border: 1px solid #e2d2c4;
+            box-shadow: 0 7px 20px rgba(70, 54, 45, .1);
         }
 
         .venue-map img {
             display: block;
             width: 100%;
             height: auto;
+            object-fit: contain;
         }
 
         .venue-map figcaption {
-            padding: 12px 8px 7px;
-            color: #405b4b;
-            font-family: 'Poppins', sans-serif;
+            padding: 11px 5px 6px;
+            color: #405b49;
             font-size: 11px;
+            font-weight: 500;
             text-align: center;
         }
 
+        /* Music control: only Pause / Resume */
+
+        .music-toggle {
+            min-width: 76px !important;
+            text-align: center !important;
+            font-family: 'Poppins', sans-serif !important;
+            font-size: 11px !important;
+            letter-spacing: 1px !important;
+            background: #405b49 !important;
+            color: #fffaf2 !important;
+            border: 1px solid #dfcdb0 !important;
+            border-radius: 25px !important;
+            box-shadow: 0 4px 12px rgba(50, 70, 55, .15) !important;
+        }
+
+        @media (max-width: 520px) {
+            .envelope-scene {
+                width: min(390px, 94vw);
+            }
+
+            .envelope {
+                height: 325px;
+            }
+
+            .envelope-back,
+            .envelope-pocket {
+                top: 65px;
+            }
+
+            .envelope-flap {
+                top: 65px;
+                height: 175px;
+            }
+
+            .heart-seal {
+                width: 140px !important;
+                height: 132px !important;
+            }
+
+            .seal-initials {
+                font-size: 23px;
+            }
+
+            .seal-instruction {
+                font-size: 11px;
+            }
+
+            #flowers-container .bird-pair {
+                top: 55px;
+                width: 85px;
+                height: 55px;
+            }
+
+            .bird-pair svg {
+                width: 85px;
+                height: 55px;
+            }
+        }
+
         @media (prefers-reduced-motion: reduce) {
-            .open-button.heart-seal {
-                animation: none;
+            .heart-seal,
+            .seal-instruction,
+            .bird-wing,
+            .bird-pair {
+                animation: none !important;
+            }
+
+            body.invitation-unlocked #flowers-container .bird-pair {
+                opacity: .8;
             }
         }
     </style>
@@ -169,96 +492,162 @@
 
 <body>
 
-    <!-- FLOWERS, LEAVES AND BIRDS -->
-    <div id="flowers-container" aria-hidden="true"></div>
+    <!-- FLOWERS, LEAVES AND TWO LITTLE BIRDS -->
+    <div id="flowers-container" aria-hidden="true">
+
+        <div class="bird-pair">
+
+            <svg viewBox="0 0 120 70" aria-hidden="true">
+
+                <!-- Blue and white bird -->
+                <g>
+                    <path d="M17 43 Q5 35 8 27 Q18 29 27 38" fill="#416aa9"/>
+                    <ellipse cx="34" cy="42" rx="20" ry="14" fill="#f4f1e9"/>
+                    <circle cx="34" cy="22" r="15" fill="#f7f4ed"/>
+
+                    <path class="bird-wing"
+                        d="M23 36 Q4 19 12 7 Q30 12 39 34 Q31 40 23 36Z"
+                        fill="#4777bd"/>
+
+                    <path d="M47 23 L58 27 L47 31Z" fill="#d98754"/>
+                    <circle cx="40" cy="20" r="2.4" fill="#403a36"/>
+                    <path d="M28 55 L25 62 M36 55 L36 62"
+                        stroke="#c87b52" stroke-width="2" stroke-linecap="round"/>
+                </g>
+
+                <!-- Yellow bird -->
+                <g>
+                    <path d="M105 43 Q115 34 116 27 Q105 29 97 38" fill="#e4bb59"/>
+                    <ellipse cx="83" cy="42" rx="20" ry="14" fill="#f0cc66"/>
+                    <circle cx="84" cy="22" r="15" fill="#f4d77e"/>
+
+                    <path class="bird-wing second"
+                        d="M94 36 Q113 19 106 7 Q88 12 78 34 Q86 40 94 36Z"
+                        fill="#5794bb"/>
+
+                    <path d="M71 23 L60 27 L71 31Z" fill="#d98754"/>
+                    <circle cx="78" cy="20" r="2.4" fill="#403a36"/>
+                    <path d="M76 55 L75 62 M85 55 L85 62"
+                        stroke="#c87b52" stroke-width="2" stroke-linecap="round"/>
+                </g>
+
+            </svg>
+
+        </div>
+
+    </div>
 
 
-    <!-- ======================================
-         OPENING INVITATION
-    ======================================= -->
+
+    <!-- =====================================
+         OPENING ENVELOPE
+    ====================================== -->
 
     <section class="opening-screen" id="openingScreen">
 
-        <div class="opening-card" id="openingCard">
+        <div class="envelope-scene">
 
-            <div class="card-border"></div>
+            <p class="envelope-heading">
+                A LITTLE SOMETHING FOR YOU
+            </p>
 
-            <div class="corner corner-tl">❧</div>
-            <div class="corner corner-tr">❧</div>
-            <div class="corner corner-bl">❧</div>
-            <div class="corner corner-br">❧</div>
+            <div class="envelope" id="openingCard">
 
-            <div class="opening-content">
+                <!-- Letter inside envelope -->
+                <div class="envelope-letter">
 
-                <p class="arabic bismillah">
-                    بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ
-                </p>
+                    <p class="arabic">
+                        بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ
+                    </p>
 
-                <div class="ornament-line">❀</div>
+                    <div class="letter-flower">❀</div>
 
-                <p class="opening-label">
-                    WITH THE BLESSINGS OF ALLAH
-                </p>
+                    <h1 class="letter-heading">
+                        Wedding Invitation
+                    </h1>
 
-                <h1>
-                    Wedding<br>Invitation
-                </h1>
+                    <p class="letter-names">
+                        Abdul Rafay
+                        <br>&
+                        <br>Daughter of Malik Babar Aftab
+                    </p>
 
-                <p class="opening-subtitle">
-                    A beautiful beginning, a blessed journey.
-                </p>
+                    <p class="letter-date">
+                        26 JANUARY 2027
+                    </p>
 
-                <div class="opening-names">
-                    <span>Abdul Rafay</span>
-                    <span class="ampersand">&</span>
-                    <span>
-                        Daughter of<br>
-                        Malik Babar Aftab
-                    </span>
                 </div>
 
-                <div class="opening-date">
-                    26 JANUARY 2027
-                </div>
+                <!-- Back of envelope -->
+                <div class="envelope-back"></div>
 
-                <!-- HEART-SHAPED WAX SEAL -->
+                <!-- Front pocket -->
+                <div class="envelope-pocket"></div>
+
+                <!-- Opening flap -->
+                <div class="envelope-flap"></div>
+
+                <!-- Clickable heart seal -->
                 <button
                     class="open-button heart-seal"
                     id="openButton"
                     type="button"
                     aria-label="Tap the heart seal to open the wedding invitation"
                 >
-                    <svg viewBox="0 0 100 92" class="heart-svg" aria-hidden="true">
+
+                    <svg viewBox="0 0 120 110" class="heart-svg" aria-hidden="true">
+
                         <defs>
-                            <linearGradient id="heartWax" x1="0%" y1="0%" x2="100%" y2="100%">
-                                <stop offset="0%" stop-color="#d49a99"/>
-                                <stop offset="55%" stop-color="#b8757b"/>
-                                <stop offset="100%" stop-color="#945b65"/>
+                            <linearGradient id="heartWax" x1="0" y1="0" x2="1" y2="1">
+                                <stop offset="0%" stop-color="#e4aaa4"/>
+                                <stop offset="48%" stop-color="#c47b81"/>
+                                <stop offset="100%" stop-color="#925966"/>
+                            </linearGradient>
+
+                            <linearGradient id="heartShine" x1="0" y1="0" x2="0" y2="1">
+                                <stop offset="0%" stop-color="#fff3e8" stop-opacity=".55"/>
+                                <stop offset="100%" stop-color="#fff3e8" stop-opacity="0"/>
                             </linearGradient>
                         </defs>
 
                         <path
-                            d="M50 86 C42 78 12 57 12 34
-                               C12 18 24 9 37 9
-                               C45 9 50 14 50 23
-                               C50 14 57 9 65 9
-                               C78 9 89 19 89 34
-                               C89 57 61 78 50 86Z"
+                            d="M60 103 C48 90 8 62 8 35
+                               C8 16 24 5 41 5
+                               C52 5 60 14 60 25
+                               C60 14 69 5 80 5
+                               C97 5 112 17 112 35
+                               C112 62 72 90 60 103Z"
                             fill="url(#heartWax)"
-                            stroke="#dfb4a8"
-                            stroke-width="2"
+                            stroke="#f0c9b7"
+                            stroke-width="2.5"
                         />
+
+                        <path
+                            d="M60 96 C47 84 15 59 15 36
+                               C15 21 26 12 40 12"
+                            fill="none"
+                            stroke="url(#heartShine)"
+                            stroke-width="4"
+                            stroke-linecap="round"
+                        />
+
                     </svg>
 
-                    <span class="seal-initials">R <i>&</i> M</span>
-                    <span class="seal-open">OPEN</span>
+                    <span class="seal-initials">
+                        R <i>&</i> M
+                    </span>
+
+                    <span class="seal-open">
+                        TAP TO OPEN
+                    </span>
+
                 </button>
 
-                <p class="tap-text">
-                    ♡ Tap the heart to open your invitation ♡
-                </p>
-
             </div>
+
+            <p class="seal-instruction">
+                <span>♡</span> TAP THE HEART TO OPEN YOUR INVITATION <span>♡</span>
+            </p>
 
         </div>
 
@@ -270,9 +659,9 @@
 
 
 
-    <!-- ======================================
-         MAIN WEBSITE
-    ======================================= -->
+    <!-- =====================================
+         MAIN WEDDING WEBSITE
+    ====================================== -->
 
     <main id="invitation" class="invitation hidden">
 
@@ -517,11 +906,11 @@
                     GET DIRECTIONS <span>↗</span>
                 </a>
 
-                <!-- YOUR MAP SCREENSHOT -->
+                <!-- Map screenshot from your GitHub repository -->
                 <figure class="venue-map">
 
                     <img
-                        src="venue-map.webp"
+                        src="./Screenshot%202026-12-09%20144217.png"
                         alt="Map showing De Flores Marquee in Johar Town, Lahore"
                         loading="lazy"
                         width="515"
@@ -580,6 +969,7 @@
                 </span>
 
             </div>
+
 
             <div class="verse-card">
 
@@ -720,9 +1110,53 @@
     </main>
 
 
-    <!-- JAVASCRIPT -->
+    <!-- EXISTING WEDDING JAVASCRIPT -->
+    <script src="script.js?v=6"></script>
 
-    <script src="script.js?v=5"></script>
+    <!-- CONNECT THE BIRD ANIMATION AND MUSIC LABEL -->
+    <script>
+        // Start the two-bird flight after the invitation is opened.
+        const sealButton = document.getElementById("openButton");
+
+        if (sealButton) {
+            sealButton.addEventListener("click", function () {
+                setTimeout(function () {
+                    document.body.classList.add("invitation-unlocked");
+                }, 650);
+            }, { once: true });
+        }
+
+        // Change the music control text to only "Pause" or "Resume".
+        // The existing script creates the control after opening.
+        const musicLabelObserver = new MutationObserver(function () {
+
+            document.querySelectorAll(".music-toggle").forEach(function (button) {
+
+                const currentText = button.textContent.toLowerCase();
+
+                const label = currentText.includes("pause")
+                    ? "Pause"
+                    : "Resume";
+
+                if (button.textContent.trim() !== label) {
+                    button.textContent = label;
+                }
+
+                button.setAttribute(
+                    "aria-label",
+                    label + " background sound"
+                );
+
+            });
+
+        });
+
+        musicLabelObserver.observe(document.body, {
+            childList: true,
+            subtree: true,
+            characterData: true
+        });
+    </script>
 
 </body>
 </html>
